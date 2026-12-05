@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мастерская ИИ-агентов</title>
+<meta name="description" content="Готовое рабочее место с Claude и ИИ-агентами для тех, кто не программирует: второй мозг, ассистент в Телеграм, вайб-кодинг, места для команды.">
+<link rel="canonical" href="https://rymarovich-hash.github.io/masterskaya-agentov/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  спокойная витрина мастерской, без продажи
+   IDEA   табличка у входа в мастерскую: пять дверей, за каждой своё дело
+   PICTURE полоса из пяти дверей-плиток разной высоты и цвета, каждая ведёт на лендинг
+   COLOUR белый, чернила #141414, пять цветов направлений, ночью #141414
+   TYPE   Unbounded 700 для названий + Golos Text
+   LAYOUT заголовок слева сверху, под ним во всю ширину пять колонок; на телефоне колонки в столбик */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#141414,#f1f1ef);--mute:light-dark(#5d5d58,#a9a9a3);--line:light-dark(#e4e4df,#2d2d2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,52px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lead{max-width:62ch;color:var(--mute);margin:0}
+.doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:40px;align-items:end}
+.door{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px 20px;border-radius:14px 14px 4px 4px;color:#111;text-decoration:none;min-height:var(--h);transition:transform .2s}
+.door:hover,.door:focus-visible{transform:translateY(-6px)}
+.door:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.door b{font:700 21px/1.15 Unbounded,system-ui,sans-serif;letter-spacing:-.01em}
+.door span{font-size:15px;line-height:1.45}
+.door i{font-style:normal;font-size:14px;font-weight:500;border-top:1.5px solid rgba(0,0,0,.25);padding-top:10px}
+.d1{background:#9ec5ff;--h:420px}.d2{background:#ffb38a;--h:360px}.d3{background:#ff8a65;--h:450px}.d4{background:#b9e769;--h:330px}.d5{background:#c9ccd3;--h:400px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:32px}
+.why h2{font:700 19px/1.2 Unbounded,system-ui,sans-serif;margin:0 0 8px}
+.why p{margin:0;color:var(--mute);font-size:16px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:inherit}
+@media(max-width:900px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{min-height:220px}.d5{grid-column:span 2}.why{grid-template-columns:1fr;gap:20px}}
+@media(max-width:520px){.doors{grid-template-columns:1fr}.d5{grid-column:auto}.door{min-height:0}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Мастерская ИИ-агентов</h1>
+    <p class="lead">Готовое рабочее место с Claude и набором навыков и агентов — для тех, кто не программирует. Пишете задачу по-русски, агент делает работу. Для русскоязычных за рубежом. Выберите, что вам ближе, — на каждой странице можно записаться на бесплатную встречу.</p>
+    <nav class="doors" aria-label="Направления">
+      <a class="door d1" href="claude-code/"><b>Рабочее место с ИИ-командой</b><span>Claude Code без программирования: документы, разборы, презентации, исследования.</span><i>Для руководителей и экспертов</i></a>
+      <a class="door d2" href="vtoroy-mozg/"><b>Второй мозг</b><span>Память на VS Code и Claude: агент ведёт записи и готовит утренний брифинг.</span><i>Для тех, у кого много дел</i></a>
+      <a class="door d3" href="ii-assistent/"><b>Ассистент в Телеграм</b><span>Знает ваши дела, присылает брифинг, раскладывает голосовые по задачам.</span><i>Для предпринимателей</i></a>
+      <a class="door d4" href="vaib-koding/"><b>Вайб-кодинг</b><span>Свой бот или сервис за выходные, без настройки и без опыта программирования.</span><i>Для тех, у кого есть идея</i></a>
+      <a class="door d5" href="dlya-komandy/"><b>Места для команды</b><span>Каждому сотруднику своё рабочее место с общими навыками команды.</span><i>Для компаний за рубежом</i></a>
+    </nav>
+  </div>
+</header>
+<section class="band">
+  <div class="wrap why">
+    <div><h2>Не для программистов</h2><p>Код писать не нужно. Подключение ведёт бот за 15 минут, дальше вы просто ставите задачи словами.</p></div>
+    <div><h2>Ваша подписка, наше рабочее место</h2><p>Подписку Claude вы оформляете сами. Мы даём сервер, навыки, подключение и сопровождение. Цены в рублях.</p></div>
+    <div><h2>Ваши данные — в вашей папке</h2><p>У каждого своя закрытая папка на рабочем месте, копии каждый день, всё можно забрать целиком.</p></div>
+  </div>
+</section>
+<footer class="band">
+  <div class="wrap">
+    <span>Мастерская ИИ-агентов, 2026</span>
+    <a href="privacy.html">Политика обработки персональных данных</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code без программирования: рабочее место с ИИ</title>
+<meta name="description" content="Claude Code для тех, кто не пишет код: готовое рабочее место в VS Code с ИИ-агентами. Договоры, таблицы, презентации, исследования. Подключаем за 15 минут.">
+<link rel="canonical" href="https://rymarovich-hash.github.io/masterskaya-agentov/claude-code/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Claude Code без программирования: рабочее место с ИИ-командой">
+<meta property="og:description" content="Не для программистов. Пишете задачу по-русски, агент делает документ, таблицу, презентацию или разбор. Подключение за 15 минут.">
+<meta property="og:url" content="https://rymarovich-hash.github.io/masterskaya-agentov/claude-code/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Service","name":"Рабочее место Claude Code с ИИ-командой","serviceType":"Готовое рабочее место с ИИ-агентами для работы без программирования","description":"VS Code на сервере с Claude Code и набором навыков: второй мозг, утренний брифинг, разбор документов, Word, Excel и PowerPoint, исследование с источниками, редактура, планирование. Подключение через Телеграм-бот за 15 минут.","inLanguage":"ru","provider":{"@type":"Organization","name":"Мастерская ИИ-агентов","url":"https://rymarovich-hash.github.io/masterskaya-agentov/"},"offers":[
+{"@type":"Offer","name":"Встреча 30 минут","price":"0","priceCurrency":"RUB"},
+{"@type":"Offer","name":"Подключение и настройка","price":"14900","priceCurrency":"RUB"},
+{"@type":"Offer","name":"Рабочее место, месяц","price":"4900","priceCurrency":"RUB","priceSpecification":{"@type":"UnitPriceSpecification","price":"4900","priceCurrency":"RUB","unitText":"месяц"}}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Нужно ли уметь программировать, чтобы пользоваться Claude Code?","acceptedAnswer":{"@type":"Answer","text":"Нет. Рабочее место сделано для тех, кто не пишет код. Вы пишете задачу обычными словами по-русски, агент сам читает файлы, делает документ, таблицу или презентацию и сохраняет результат в папку."}},
+{"@type":"Question","name":"Зачем сервер, почему не поставить всё на свой ноутбук?","acceptedAnswer":{"@type":"Answer","text":"На ноутбук ставится только бесплатный VS Code. Claude Code, навыки, агенты и их обновления уже настроены на сервере, поэтому ничего не нужно устанавливать и чинить. Подключиться можно с любого Mac или Windows."}},
+{"@type":"Question","name":"Где хранятся мои файлы?","acceptedAnswer":{"@type":"Answer","text":"В вашей домашней папке на нашем сервере, закрытой от других пользователей. Доступ к ней есть у вас и у администратора сервера. Запросы к модели уходят в Anthropic по условиям вашей подписки Claude."}},
+{"@type":"Question","name":"Что будет, если я отменю?","acceptedAnswer":{"@type":"Answer","text":"Рабочее место оплачивается помесячно. После отмены всё работает до конца оплаченного месяца, затем мы отдаём архив вашей папки и закрываем учётку."}},
+{"@type":"Question","name":"Чем это отличается от чата на claude.ai?","acceptedAnswer":{"@type":"Answer","text":"В чате вы копируете тексты туда и обратно. Здесь агент работает прямо с файлами вашей папки, сам сохраняет документы и таблицы, помнит прошлые решения и пользуется готовыми навыками."}},
+{"@type":"Question","name":"Работает ли Claude Code на русском?","acceptedAnswer":{"@type":"Answer","text":"Да. Задачи пишете по-русски, агент отвечает и пишет документы на русском. Интерфейс VS Code тоже можно переключить на русский."}}
+]}]}
+</script>
+<style>
+/* VOICE  calm and plain, for people who never opened a terminal
+   IDEA   a real working session in VS Code: folder, task, plan, finished files
+   PICTURE the session window laid on a cobalt field, rising into the first screen: tree, chat, result
+   COLOUR white paper, ink #121620, cobalt #2340d9 field, orange #ff8a3d as the one accent
+   TYPE   Onest for everything, JetBrains Mono only for paths and status lines
+   LAYOUT h1 across the full width, lead and CTA in one row, quiet facts line, then the window; phone: title, CTA, window, facts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1322);--ink:light-dark(#121620,#e9ecf6);--mute:light-dark(#4d5466,#a7aec2);--line:light-dark(#dfe3ec,#283052);--cob:light-dark(#2340d9,#1b2a8a);--cobt:light-dark(#2340d9,#a4b3ff);--panel:light-dark(#f4f6fb,#161c33);--win:light-dark(#ffffff,#121834);--side:light-dark(#f7f8fc,#10162d);--okc:light-dark(#1a7f37,#5fd08a);--warn:light-dark(#c4302b,#ff8b84);--hl:#ff8a3d;--hlink:#2a2200}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Onest,"Golos Text",system-ui,sans-serif;overflow-x:clip;caret-color:var(--cobt)}
+::selection{background:var(--hl);color:var(--hlink)}
+a{color:inherit;text-underline-offset:.18em}
+svg{max-width:100%}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.band{padding-block:clamp(40px,5.5vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.2vw,54px);font-weight:800;max-width:24ch}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:18px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute)}
+:focus-visible{outline:3px solid var(--cobt);outline-offset:3px;border-radius:4px}
+.on-cob :focus-visible{outline-color:var(--hl)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.brand{font-weight:800;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--cob);display:inline-block;flex:none;box-shadow:inset 0 -6px 0 var(--hl)}
+nav .links{display:contents}
+nav a:not(.brand):not(.btn){text-decoration:none;color:var(--mute);font-size:15px;white-space:nowrap}
+nav a:not(.brand):not(.btn):hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:10px;font:700 16px/1 Onest,system-ui,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--cob);border-color:var(--cob);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:15px}
+.btn.light{background:#fff;border-color:#fff;color:#14206a}
+.btn.light:hover{background:var(--hl);border-color:var(--hl);color:var(--hlink)}
+.btn:disabled{opacity:.6;cursor:progress}
+.top{display:flex;flex-direction:column}
+.hero{padding-top:clamp(36px,4.5vw,64px);padding-bottom:22px}
+.notdev{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 12px;border-radius:8px;background:var(--hl);color:var(--hlink);font-weight:700;font-size:15px}
+.hero .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:20px}
+.hero .row p{margin:0;flex:1 1 34ch;font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:56ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{list-style:none;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 28px;padding:0 0 28px;font-size:15px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:700;white-space:nowrap}
+.stage{background:linear-gradient(var(--bg) 0 88px,var(--cob) 88px 100%);padding:0 max(5vw,16px) clamp(28px,4vw,52px)}
+.sess{max-width:1240px;margin:0 auto;background:var(--win);border-radius:14px;border:1px solid var(--line);box-shadow:0 22px 48px -22px rgba(10,22,90,.55),0 2px 6px rgba(10,22,90,.12);overflow:hidden;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.3fr) minmax(0,1.05fr)}
+.sbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.sbar b{color:var(--ink)}
+.dots{display:flex;gap:6px;margin-right:6px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.tree{background:var(--side);border-right:1px solid var(--line);padding:14px 10px;font-size:14px}
+.tree h4{margin:0 8px 8px;font-size:13px;font-weight:600;color:var(--mute)}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree li{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree li.sub{padding-left:28px}
+.tree li.new{background:color-mix(in srgb,var(--hl) 55%,transparent);color:var(--hlink);font-weight:600}
+.tree li.new em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700}
+.tree svg{flex:none;width:16px;height:16px}
+.chat{padding:18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;font-size:15px}
+.msg{padding:12px 14px;border-radius:10px;background:var(--panel)}
+.msg.you{background:transparent;border:1px solid var(--line)}
+.msg small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.msg ol,.msg ul{margin:6px 0 0;padding-left:20px}
+.msg li{margin:3px 0}
+.mark{background:var(--hl);color:var(--hlink);padding:0 3px;border-radius:3px}
+.out{padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--side)}
+.doc{background:var(--win);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.doc .fn{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:8px}
+.doc .fn svg{width:22px;height:22px;flex:none}
+.doc .fn span{font-weight:400;color:var(--mute);font-size:13px;margin-left:auto;white-space:nowrap}
+.doc ul{margin:0;padding-left:18px}
+.doc li{margin:3px 0}
+.doc li b{color:var(--warn)}
+.letter p{font-size:14px;margin:0 0 6px;max-width:none}
+.letter .note{margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--hl);color:var(--hlink);font-size:13.5px}
+.status{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:11px 18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.ok{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--okc)}
+.ok::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--okc)}
+.under{max-width:1240px;margin:22px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;color:#e6ebff}
+.under p{margin:0;max-width:62ch}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:28px}
+.who div{border-top:2px solid var(--ink);padding-top:14px}
+.who p{color:var(--mute);margin:8px 0 0}
+.aside{margin-top:32px;padding:16px 20px;border-radius:12px;background:var(--panel);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.aside p{margin:0;max-width:70ch}
+.alt{background:var(--panel)}
+.inside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:32px 56px;align-items:start}
+.kit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.kit li{padding:16px 0;border-top:1px solid color-mix(in srgb,var(--mute) 35%,var(--line))}
+.kit b{display:block;font-size:17px;margin-bottom:4px}
+.kit span{color:var(--mute);font-size:15px}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:56px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--cob);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
+.steps li::after{content:"";position:absolute;top:19px;left:48px;right:-12px;height:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-size:17px;margin-bottom:6px}
+.steps span{color:var(--mute);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;margin-top:24px}
+.plan{border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.plan.main{border:2px solid var(--ink)}
+.plan .sum{font-size:clamp(28px,3vw,36px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.plan .sum small{font-size:16px;font-weight:500;color:var(--mute);letter-spacing:0}
+.plan ul{margin:0;padding-left:18px;color:var(--mute);flex:1}
+.plan li{margin:4px 0}
+.sub-note{margin-top:20px;padding:18px 20px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--mute) 50%,var(--line));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center}
+.sub-note p{margin:0}
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--mute),var(--mute)) center/16px 2px no-repeat,linear-gradient(var(--mute),var(--mute)) center/2px 16px no-repeat}
+.faq details[open] summary::after{background:linear-gradient(var(--mute),var(--mute)) center/16px 2px no-repeat}
+.faq details p{color:var(--mute)}
+.faq details.ru{background:var(--panel);border-radius:12px;border:0;padding:4px 20px;margin-bottom:8px}
+.order{background:var(--cob);color:#fff}
+.order .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
+.order p{color:#e6ebff}
+.order ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.order li{padding-left:28px;position:relative;color:#e6ebff}
+.order li b{color:#fff;display:block}
+.order li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2.5px solid var(--hl);border-bottom:2.5px solid var(--hl);transform:rotate(-45deg)}
+form{background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(20px,3vw,32px);box-shadow:0 22px 48px -24px rgba(5,12,60,.6)}
+.f-fields{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+label .opt{font-weight:400;color:var(--mute)}
+input,select,textarea{font:16px/1.4 Onest,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid color-mix(in srgb,var(--mute) 45%,var(--line));border-radius:10px;padding:12px 14px;min-height:50px;width:100%}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mute) 85%,var(--bg))}
+input:focus,select:focus,textarea:focus{border-color:var(--cobt);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--cobt) 30%,transparent)}
+input:user-invalid{border-color:var(--warn)}
+textarea{min-height:96px;resize:vertical}
+label.chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:14px;color:var(--mute)}
+label.chk input{width:22px;min-height:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--cob)}
+form .btn{width:100%;margin-top:4px}
+form .small{font-size:14px;color:var(--mute);margin:0;text-align:center}
+.res{padding:18px;border-radius:10px;background:var(--panel)}
+.res h3{margin-bottom:8px}
+.res p{margin:0}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer p{margin:0;max-width:60ch}
+@media(max-width:1000px){.sess{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.tree{display:none}.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{padding:0 0 22px 56px;min-height:62px}.steps li::after{top:44px;bottom:2px;left:19px;right:auto;width:2px;height:auto}}
+@media(max-width:900px){.order .grid,.inside{grid-template-columns:minmax(0,1fr)}.price,.who{grid-template-columns:minmax(0,1fr)}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){nav .links{display:none}.sess{grid-template-columns:minmax(0,1fr)}.chat{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.top .facts-band{order:3}.top .facts{padding-top:22px;flex-direction:column;gap:4px}.stage{background:linear-gradient(var(--bg) 0 44px,var(--cob) 44px 100%)}.hero .cta,.hero .cta .btn{width:100%}.hero .cta .ghost{display:none}.msg.plan-msg{display:none}.letter{display:none}.under .btn{width:100%}.kit{grid-template-columns:minmax(0,1fr)}.sub-note{grid-template-columns:minmax(0,1fr)}.sub-note .btn{width:100%}.brand{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.status .ok{animation:pass .5s cubic-bezier(.16,1,.3,1) 1.2s both}.tree li.new{animation:pass .5s cubic-bezier(.16,1,.3,1) 1.35s both}@keyframes pass{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dir" viewBox="0 0 16 16"><path d="M1.5 3.5h4.2l1.4 1.6h7.4v7.4h-13z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z M9.5 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-docx" viewBox="0 0 22 22"><rect x="2" y="1.5" width="18" height="19" rx="3" fill="#2340d9"/><path d="M6.5 7.5l1.6 7 1.9-5.2 1.9 5.2 1.6-7" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.5 7.5h1" stroke="#ff8a3d" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-md" viewBox="0 0 22 22"><rect x="2" y="1.5" width="18" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 8h10M6 11.5h10M6 15h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+</svg>
+
+<nav aria-label="Основная навигация"><div class="wrap">
+  <a class="brand" href="#top"><i aria-hidden="true"></i>Мастерская ИИ-агентов</a>
+  <span class="links"><a href="#who">Кому</a><a href="#inside">Что внутри</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></span>
+  <a class="btn ghost sm" href="#order">Заявка</a>
+</div></nav>
+
+<header id="top" class="top">
+  <div class="band hero">
+    <div class="wrap">
+      <p class="notdev">Не для программистов</p>
+      <h1>Claude Code без программирования: рабочее место с ИИ-командой</h1>
+      <div class="row">
+        <p>Пишете задачу по-русски, агент разбирает договор, собирает таблицу, готовит презентацию или письмо и кладёт результат в вашу папку. Всё уже настроено в VS Code на нашем сервере.</p>
+        <div class="cta"><a class="btn" href="#order" data-pick="Встреча 30 минут">Записаться на встречу</a><a class="btn ghost" href="#inside">Что внутри</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="facts-band" style="padding-inline:max(5vw,16px)">
+    <ul class="facts wrap">
+      <li><b>15 минут</b> на подключение через бота</li>
+      <li><b>14 900 ₽</b> подключение и настройка</li>
+      <li><b>4 900 ₽</b> рабочее место в месяц</li>
+      <li><b>30 минут</b> первая встреча бесплатно</li>
+    </ul>
+  </div>
+  <div class="stage on-cob">
+    <figure class="sess" style="margin:0" aria-label="Пример: сессия агента в рабочем месте">
+      <div class="sbar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Аренда офиса</b><span>VS Code на сервере</span><span class="mono">~/работа/аренда-офиса</span></div>
+      <div class="tree">
+        <h4>Папка проекта</h4>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-dir"/></svg>Договоры</li>
+          <li class="sub"><svg aria-hidden="true"><use href="#i-file"/></svg>Договор_аренды.pdf</li>
+          <li class="sub"><svg aria-hidden="true"><use href="#i-file"/></svg>Акт_приёмки.pdf</li>
+          <li><svg aria-hidden="true"><use href="#i-dir"/></svg>Заметки</li>
+          <li class="sub"><svg aria-hidden="true"><use href="#i-file"/></svg>Встреча_с_арендодателем.md</li>
+          <li><svg aria-hidden="true"><use href="#i-dir"/></svg>Готово</li>
+          <li class="sub new"><svg aria-hidden="true"><use href="#i-file"/></svg>Риски_договора.docx<em>новый</em></li>
+          <li class="sub new"><svg aria-hidden="true"><use href="#i-file"/></svg>Письмо.md<em>новый</em></li>
+        </ul>
+      </div>
+      <div class="chat">
+        <div class="msg you"><small>Вы</small>Разбери договор аренды, найди риски и подготовь письмо арендодателю. Учти, о чём договорились на встрече.</div>
+        <div class="msg plan-msg"><small>План агента</small>
+          <ol>
+            <li>Прочитать договор, 14 страниц, и акт приёмки</li>
+            <li>Сверить с заметками встречи 28 ноября</li>
+            <li>Выписать риски с номерами пунктов</li>
+            <li>Набросать письмо с тремя правками</li>
+          </ol>
+        </div>
+        <div class="msg"><small>Агент</small>Нашёл три расхождения со встречей. Главное: в <span class="mark">п. 4.3 индексация без потолка</span>, а договаривались о 5 % в год. Файл с рисками и черновик письма — в папке «Готово».</div>
+      </div>
+      <div class="out">
+        <div class="doc">
+          <div class="fn"><svg aria-hidden="true"><use href="#i-docx"/></svg>Риски_договора.docx<span>2 страницы</span></div>
+          <ul>
+            <li><b>п. 4.3</b> индексация без верхней границы</li>
+            <li><b>п. 7.2</b> выезд раньше срока — штраф за 3 месяца</li>
+            <li><b>п. 9.1</b> капремонт за счёт арендатора</li>
+          </ul>
+        </div>
+        <div class="doc letter">
+          <div class="fn"><svg aria-hidden="true"><use href="#i-md"/></svg>Письмо.md<span>черновик</span></div>
+          <p>Добрый день, Андрей!</p>
+          <p>Спасибо за встречу 28 ноября. Прежде чем подписать, предлагаем закрепить в договоре то, о чём договорились: индексация не выше 5 % в год…</p>
+          <div class="note">Проверьте сумму залога: в договоре 2 месяца, на встрече обсуждали один.</div>
+        </div>
+      </div>
+      <figcaption class="status"><span class="ok">Готово за 2 мин 40 с</span><span>2 новых файла в папке «Готово»</span><span>Пример задачи, имена и пункты условные</span></figcaption>
+    </figure>
+    <div class="under">
+      <p>Так выглядит обычная работа: задача словами, план, готовые файлы. Ни строчки кода.</p>
+      <a class="btn light" href="#order" data-pick="Встреча 30 минут">Показать на моей задаче</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="who" class="band">
+  <div class="wrap">
+    <h2>Для тех, у кого работа — тексты, таблицы и решения</h2>
+    <p class="lead">Рабочее место для людей, которые не пишут код и не собираются учиться. Если вы работаете головой, агенты возьмут на себя рутину.</p>
+    <div class="who">
+      <div><h3>Руководитель</h3><p>Утренний брифинг по делам, разбор отчётов, письма команде и партнёрам, подготовка к встрече.</p></div>
+      <div><h3>Юрист и консультант</h3><p>Договоры и риски по пунктам, ответы клиентам, сравнение редакций документа.</p></div>
+      <div><h3>Аналитик</h3><p>Таблицы из разрозненных выгрузок, исследование рынка со ссылками, выводы для руководства.</p></div>
+      <div><h3>Предприниматель</h3><p>Коммерческое предложение, презентация, расчёт в Excel, страница с формой заявки.</p></div>
+      <div><h3>Эксперт и преподаватель</h3><p>Программа курса, статьи и посты, редактура без канцелярита, материалы к занятиям.</p></div>
+      <div><h3>Маркетолог</h3><p>Разбор конкурентов, тексты для страниц и рассылок, отчёт по кампании из выгрузок.</p></div>
+    </div>
+    <div class="aside">
+      <p><b>Если вы программист</b>, вам, скорее всего, хватит обычного Claude Code. Эта страница о другом: о готовой среде для тех, кто не пишет код.</p>
+      <a class="btn ghost sm" href="#order" data-pick="Встреча 30 минут">Обсудить мою работу</a>
+    </div>
+  </div>
+</section>
+
+<section id="inside" class="band alt">
+  <div class="wrap inside">
+    <div>
+      <h2>Что внутри рабочего места</h2>
+      <p class="lead">Набор навыков и агентов, собранный и проверенный в ежедневной работе. Новые навыки приходят в ваше рабочее место сами, обновления входят в абонемент.</p>
+      <a class="btn" href="#order" data-pick="Рабочее место">Хочу рабочее место</a>
+    </div>
+    <ul class="kit">
+      <li><b>Второй мозг</b><span>Память в папке проекта: агент сам записывает решения и задачи, ищет по смыслу.</span></li>
+      <li><b>Утренний брифинг</b><span>Что горит, что вы обещали, что сегодня важно.</span></li>
+      <li><b>Разбор документов</b><span>Договор, ТЗ, отчёт: суть, риски, вопросы. Может сделать видеообзор с голосом.</span></li>
+      <li><b>Word, Excel, PowerPoint</b><span>Документы, таблицы и презентации по описанию словами.</span></li>
+      <li><b>Исследование с источниками</b><span>Рынок, конкуренты, тема: отчёт со ссылками.</span></li>
+      <li><b>Редактура</b><span>Русский текст без канцелярита и следов нейросети.</span></li>
+      <li><b>Планирование недели</b><span>Приоритеты, разбор входящих, план без перегруза.</span></li>
+      <li><b>Инструменты мышления</b><span>ТРИЗ, первые принципы, поиск узкого места в бизнесе.</span></li>
+      <li><b>Свои страницы и боты</b><span>Лендинг, калькулятор, Телеграм-бот по описанию.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="steps" class="band">
+  <div class="wrap">
+    <h2>Как подключаемся</h2>
+    <p class="lead">От заявки до первой сделанной задачи обычно проходит пара дней. Нужны ноутбук на Mac или Windows и подписка Claude.</p>
+    <ol class="steps">
+      <li><b>Заявка</b><span>Оставляете контакт и пару слов о работе.</span></li>
+      <li><b>Встреча 30 минут</b><span>Смотрим ваши задачи и честно говорим, подойдёт ли.</span></li>
+      <li><b>Подписка Claude</b><span>Оформляете сами на claude.ai: Pro или Max.</span></li>
+      <li><b>Бот подключает</b><span>Ведёт по шагам, около 15 минут. Ставите только VS Code.</span></li>
+      <li><b>Первая задача вместе</b><span>Делаем вашу реальную задачу, чтобы дальше вы шли сами.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="price" class="band alt">
+  <div class="wrap">
+    <h2>Цена в рублях</h2>
+    <p class="lead">Оплата на российский счёт. Помесячно, без годовых обязательств.</p>
+    <div class="price">
+      <div class="plan"><h3>Встреча</h3><div class="sum">0 ₽</div><ul><li>30 минут онлайн</li><li>Разбираем ваши задачи</li><li>Скажем честно, нужен ли вам этот инструмент</li></ul><a class="btn ghost" href="#order" data-pick="Встреча 30 минут">Записаться</a></div>
+      <div class="plan"><h3>Подключение и настройка</h3><div class="sum">14 900 ₽ <small>один раз</small></div><ul><li>Учётка и рабочая папка на сервере</li><li>Подключение через бота</li><li>Память и навыки под вашу работу</li><li>Первая задача вместе</li></ul><a class="btn ghost" href="#order" data-pick="Рабочее место">Выбрать</a></div>
+      <div class="plan main"><h3>Рабочее место</h3><div class="sum">4 900 ₽ <small>в месяц</small></div><ul><li>Сервер, VS Code и Claude Code</li><li>Весь набор навыков и агентов</li><li>Обновления навыков</li><li>Ответы на вопросы в Телеграме</li></ul><a class="btn" href="#order" data-pick="Рабочее место">Хочу рабочее место</a></div>
+    </div>
+    <div class="sub-note">
+      <p><b>Подписка Claude — ваша и оплачивается отдельно.</b> Pro от $20 в месяц или Max, оформляете сами на claude.ai. Мы её не продаём и чужие аккаунты не раздаём. Для команды — <a href="../dlya-komandy/">отдельные условия</a>.</p>
+      <a class="btn ghost sm" href="#order" data-pick="Для команды">Нас несколько</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap">
+    <h2>Вопросы</h2>
+    <div class="faq">
+      <details><summary>Нужно ли уметь программировать?</summary><p>Нет. Рабочее место сделано для тех, кто не пишет код. Вы пишете задачу обычными словами по-русски, агент сам читает файлы, делает документ, таблицу или презентацию и сохраняет результат в папку.</p></details>
+      <details><summary>Зачем сервер, почему не поставить всё на свой ноутбук?</summary><p>На ноутбук ставится только бесплатный VS Code. Claude Code, навыки, агенты и их обновления уже настроены на сервере, поэтому ничего не нужно устанавливать и чинить. Подключиться можно с любого Mac или Windows.</p></details>
+      <details><summary>Где хранятся мои файлы?</summary><p>В вашей домашней папке на нашем сервере, закрытой от других пользователей. Доступ к ней есть у вас и у администратора сервера. Запросы к модели уходят в Anthropic по условиям вашей подписки Claude.</p></details>
+      <details><summary>Что будет, если я отменю?</summary><p>Рабочее место оплачивается помесячно. После отмены всё работает до конца оплаченного месяца, затем мы отдаём архив вашей папки и закрываем учётку.</p></details>
+      <details><summary>Чем это отличается от чата на claude.ai?</summary><p>В чате вы копируете тексты туда и обратно. Здесь агент работает прямо с файлами вашей папки, сам сохраняет документы и таблицы, помнит прошлые решения и пользуется готовыми навыками.</p></details>
+      <details><summary>Работает ли Claude Code на русском?</summary><p>Да. Задачи пишете по-русски, агент отвечает и пишет документы на русском. Интерфейс VS Code тоже можно переключить на русский.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="band order on-cob">
+  <div class="wrap grid">
+    <div>
+      <h2>Запишитесь на встречу</h2>
+      <p>30 минут онлайн, бесплатно. Посмотрим на вашу работу и покажем, что агент сделает с вашей задачей.</p>
+      <ul>
+        <li><b>Код писать не придётся</b>Ни на встрече, ни потом. Только задачи словами.</li>
+        <li><b>На компьютер ставится один VS Code</b>Остальное уже на сервере, подключение ведёт бот.</li>
+        <li><b>Отменить можно в любой месяц</b>Папку с вашими файлами отдадим архивом.</li>
+      </ul>
+    </div>
+    <form data-lead data-landing="claude-code">
+      <div class="f-fields">
+        <label for="f-contact">Телеграм или телефон<input id="f-contact" name="contact" required autocomplete="tel" placeholder="@username или +49 …"></label>
+        <label for="f-name">Как к вам обращаться <span class="opt">необязательно</span><input id="f-name" name="name" autocomplete="name" placeholder="Имя"></label>
+        <label for="f-option">Что интересно<select id="f-option" name="option"><option>Встреча 30 минут</option><option>Рабочее место</option><option>Для команды</option></select></label>
+        <label for="f-message">Чем вы занимаетесь и где живёте <span class="opt">необязательно</span><textarea id="f-message" name="message" placeholder="Например: юрист, Берлин, много договоров на русском и немецком"></textarea></label>
+        <label class="chk" for="f-consent"><input id="f-consent" type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных по <a href="../privacy.html">политике</a></span></label>
+        <button class="btn" type="submit">Записаться на встречу</button>
+        <p class="small">Ответим в течение рабочего дня</p>
+      </div>
+      <div class="res" data-ok hidden><h3>Заявка на встречу принята</h3><p>Напишем вам в течение рабочего дня и предложим время.</p></div>
+      <div class="res" data-fail hidden style="margin-top:14px"><h3>Заявка не отправилась</h3><p>Напишите нам в Телеграм, ответим там же: <a data-tg href="https://t.me/">открыть чат с ботом</a>.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <p>Мастерская ИИ-агентов, 2026. <a href="../privacy.html">Политика обработки персональных данных</a></p>
+    <p>Claude и Claude Code — товарные знаки Anthropic. Мы не связаны с Anthropic.</p>
+  </div>
+</footer>
+<script src="../lead.js" defer></script>
+<script>
+{
+  const sel = document.getElementById('f-option');
+  for (const a of document.querySelectorAll('[data-pick]')) {
+    a.addEventListener('click', () => { if (sel) sel.value = a.dataset.pick; });
+  }
+}
+</script>
+</body>
+</html>

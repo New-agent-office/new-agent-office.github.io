@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude для команды: рабочие места без программистов</title>
+<meta name="description" content="Рабочие места Claude для команды, которая не пишет код: у каждого своя среда с общими навыками, подключение через Телеграм за 15 минут. Цены в рублях.">
+<link rel="canonical" href="https://rymarovich-hash.github.io/masterskaya-agentov/dlya-komandy/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Рабочие места Claude для команды, которая не пишет код">
+<meta property="og:description" content="Юристы, продажи и аналитики работают с Claude в готовой среде с общими навыками команды. Подключение по приглашению через Телеграм.">
+<meta property="og:url" content="https://rymarovich-hash.github.io/masterskaya-agentov/dlya-komandy/">
+<meta property="og:site_name" content="Мастерская ИИ-агентов">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://rymarovich-hash.github.io/masterskaya-agentov/#org","name":"Мастерская ИИ-агентов","url":"https://rymarovich-hash.github.io/masterskaya-agentov/"},
+{"@type":"Service","name":"Рабочие места Claude для команды","serviceType":"Подключение команды к Claude Code в готовой рабочей среде","description":"Каждому сотруднику своё рабочее место на сервере: VS Code с Claude Code и общим набором навыков команды. Подключение по приглашению через Телеграм-бот, управление местами у руководителя.","provider":{"@id":"https://rymarovich-hash.github.io/masterskaya-agentov/#org"},"url":"https://rymarovich-hash.github.io/masterskaya-agentov/dlya-komandy/",
+"offers":[{"@type":"Offer","name":"Встреча 30 минут","price":"0","priceCurrency":"RUB"},{"@type":"Offer","name":"Подключение команды до 5 человек","price":"39000","priceCurrency":"RUB"},{"@type":"Offer","name":"Рабочее место, за человека в месяц","price":"3900","priceCurrency":"RUB","priceSpecification":{"@type":"UnitPriceSpecification","price":"3900","priceCurrency":"RUB","unitText":"месяц"}}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Нужен ли нам свой ИТ-специалист?","acceptedAnswer":{"@type":"Answer","text":"Нет. Сервер, обновления и копии ведём мы. Сотрудник подключается сам по приглашению: бот проводит его по шагам примерно за 15 минут."}},
+{"@type":"Question","name":"Нужно ли сотрудникам уметь программировать?","acceptedAnswer":{"@type":"Answer","text":"Нет. Задачу пишут по-русски, как коллеге: подготовить договор, разобрать отчёт, собрать таблицу или презентацию. VS Code здесь просто окно, в котором работает Claude."}},
+{"@type":"Question","name":"Где хранятся данные команды?","acceptedAnswer":{"@type":"Answer","text":"В рабочих папках сотрудников на сервере, у каждого своя закрытая папка. Запросы к модели уходят в Anthropic по вашей подписке Claude."}},
+{"@type":"Question","name":"Можно развернуть рабочие места на нашем сервере?","acceptedAnswer":{"@type":"Answer","text":"Да. Если нужен полный контроль, ставим рабочие места на ваш сервер. Требования к серверу и условия обсуждаем на встрече."}},
+{"@type":"Question","name":"Что будет, если сотрудник уходит?","acceptedAnswer":{"@type":"Answer","text":"Руководитель снимает место в боте в два нажатия. Доступ закрывается сразу, папка сотрудника уходит в архив, её можно передать преемнику."}},
+{"@type":"Question","name":"Чья подписка Claude?","acceptedAnswer":{"@type":"Answer","text":"Ваша: Claude Team на компанию или личные Pro и Max. Подписку оформляете сами на claude.ai. Мы не продаём места Anthropic и не раздаём чужие аккаунты."}}
+]}]}
+</script>
+<style>
+/* VOICE work: деловой и спокойный, для руководителя небольшой компании
+   IDEA схема рабочего места команды на листе с рамкой: сервер, места сотрудников, пульт руководителя
+   PICTURE в центре сервер команды с общими навыками, сверху и снизу места сотрудников, справа бот руководителя со списком мест
+   COLOUR белый, чернила #121212, красный #e3120b для действий и связей, сталь #2e6f8e, панели #e3ecf0; ночь #10191e
+   TYPE IBM Plex Sans Condensed 600 для заголовков + IBM Plex Sans
+   LAYOUT заголовок слева и вводная справа, под ними лист-схема во всю ширину; на телефоне заголовок, кнопка, сервер, места списком, бот */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#4a5560,#a7b4bc);--red:light-dark(#e3120b,#ff5b4f);--cta:light-dark(#e3120b,#d9110a);--steel:light-dark(#2e6f8e,#7db7d3);--panel:light-dark(#e3ecf0,#18262e);--rule:light-dark(#c9d3d8,#2d3e47);--ok:light-dark(#1f7a4d,#5ccf93);--card:light-dark(#ffffff,#142027)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);max-width:15em}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:18px}
+h3{font-size:20px;line-height:1.2;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--steel);text-underline-offset:3px;text-decoration-thickness:1px}
+::selection{background:color-mix(in srgb,var(--red) 24%,transparent);color:var(--ink)}
+input,textarea{caret-color:var(--red)}
+html{scrollbar-color:var(--rule) var(--bg)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,76px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand i{width:14px;height:22px;background:var(--red);display:block}
+.links{display:flex;gap:18px;margin-left:auto;align-items:center}
+.links a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0}
+.links a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;background:var(--cta);color:#fff;border:0;font:600 16px/1 "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer;border-radius:2px;white-space:nowrap}
+.btn:hover{background:color-mix(in srgb,var(--cta) 85%,#000)}
+.btn:disabled{opacity:.6;cursor:progress}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--panel)}
+.links .btn{color:#fff;padding:0 18px;min-height:42px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+header.band{padding-top:clamp(22px,2.8vw,40px);padding-bottom:clamp(28px,4vw,56px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px 48px;align-items:start;margin-bottom:24px}
+.hero-top>div:last-child{padding-top:6px}
+.lead{font-size:18px}
+.notdev{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:10px 0 0;border-top:1.5px solid var(--ink);font-weight:500;max-width:34em}
+.notdev svg{flex:none;margin-top:3px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.sheet{border:1.5px solid var(--ink);background:var(--bg)}
+.scene{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+.net{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 18px;padding:26px 24px;background-image:radial-gradient(var(--rule) 1px,transparent 1.2px);background-size:18px 18px}
+.seat{position:relative;background:var(--card);border:1.5px solid var(--ink);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;font-size:14px;line-height:1.35}
+.seat b{font-size:15px}
+.seat .who{grid-column:2}
+.seat .st{grid-column:1/-1;display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px;border-top:1px solid var(--rule);padding-top:6px;margin-top:6px}
+.av{grid-row:1/3;width:34px;height:34px;border-radius:50%;background:var(--steel);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.dot.wait{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mute)}
+.top::after,.bot::before{content:"";position:absolute;left:50%;width:0;height:34px;border-left:1.5px dashed var(--red)}
+.top::after{top:100%}
+.bot::before{bottom:100%}
+.free{border-style:dashed;background:transparent;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;min-height:92px}
+.server{grid-column:1/-1;background:var(--ink);color:var(--bg);padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.server h3{color:var(--bg);font-size:19px;margin:0}
+.server small{display:block;color:color-mix(in srgb,var(--bg) 72%,var(--ink));font-size:13px;margin-top:2px}
+.rack{display:grid;gap:4px;width:44px}
+.rack i{display:block;height:10px;border:1.5px solid var(--bg);position:relative}
+.rack i::after{content:"";position:absolute;left:4px;top:2px;width:3px;height:3px;border-radius:50%;background:var(--red)}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:4px 9px;border:1px solid color-mix(in srgb,var(--bg) 40%,var(--ink));color:var(--bg);white-space:nowrap}
+.bot-panel{border-left:1.5px solid var(--ink);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:10px}
+.bp-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.bp-head .av{grid-row:auto;background:var(--red);width:32px;height:32px}
+.bp-head b{display:block;font-size:15px}.bp-head small{color:var(--mute);font-size:13px}
+.bubble{background:var(--card);border:1px solid var(--rule);padding:10px 12px;font-size:14px;line-height:1.4}
+.bubble p{margin:0 0 6px}
+.rows{list-style:none;margin:0;padding:0;font-size:14px}
+.rows li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--rule)}
+.rows li span:last-child{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kb span{display:block;text-align:center;padding:9px 6px;font-size:14px;font-weight:500;background:var(--card);border:1px solid var(--rule)}
+.kb span:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.facts div{padding:13px 18px;border-left:1px solid var(--rule)}
+.facts div:first-child{border-left:0}
+.facts small{display:block;color:var(--mute);font-size:13px}
+.facts b{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding:12px 0 12px 30px;border-top:1px solid var(--rule)}
+.ticks li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:7px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
+.ticks b{display:block}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:8px}
+.kit div{padding:14px 0;border-top:1px solid var(--rule)}
+.kit b{display:block;font-size:17px;margin-bottom:2px}
+.kit span{color:var(--mute);font-size:15px}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;counter-reset:s}
+.steps li{counter-increment:s;padding-top:16px;border-top:3px solid var(--ink)}
+.steps li::before{content:counter(s);display:block;font:600 34px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--red);margin-bottom:10px}
+.steps p{font-size:15px;color:var(--mute)}
+.spec{width:100%;border-collapse:collapse;margin-top:6px}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-top:1px solid var(--rule)}
+.spec th{width:32%;font-weight:600}
+.spec td{color:var(--mute)}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);background:var(--bg)}
+.price{padding:22px;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.price:first-child{border-left:0}
+.price .sum{font:600 clamp(30px,3.4vw,40px)/1 "IBM Plex Sans Condensed",sans-serif;white-space:nowrap;margin:6px 0}
+.price .sum small{font-size:17px;font-family:"IBM Plex Sans",sans-serif;font-weight:500;color:var(--mute)}
+.price p{font-size:15px;color:var(--mute);margin:0}
+.price .btn{margin-top:auto;align-self:flex-start}
+.calc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 40px;align-items:center;margin-top:22px;padding:20px 22px;border:1px solid var(--rule);background:var(--bg)}
+.calc label{font-weight:600;display:block;margin-bottom:8px}
+.calc input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.calc output{font:600 30px/1.1 "IBM Plex Sans Condensed",sans-serif;white-space:nowrap}
+.calc small{display:block;color:var(--mute);font-size:14px}
+.fine{font-size:14px;color:var(--mute);margin-top:14px}
+details{border-top:1px solid var(--rule)}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:600;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:2px;background:var(--ink)}
+summary::after{transform:rotate(90deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(0)}
+details p{color:var(--mute)}
+.formgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 64px;align-items:start}
+.objs{list-style:none;margin:18px 0 0;padding:0}
+.objs li{padding:12px 0;border-top:1px solid var(--rule)}
+.objs b{display:block}
+.objs span{color:var(--mute);font-size:15px}
+form{background:var(--bg);border:1.5px solid var(--ink);padding:24px}
+.f-fields{display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0}
+legend,form label{font-weight:600;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule);font-weight:500;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.opts input{accent-color:var(--red);margin:0}
+input[type=text],textarea{display:block;width:100%;margin-top:6px;font:16px/1.4 "IBM Plex Sans",sans-serif;padding:11px 12px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:2px}
+input[type=text]:focus,textarea:focus{border-color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400!important;font-size:14px!important;color:var(--mute)}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--red);flex:none}
+.msg{padding:16px;border:1.5px solid var(--ok);margin-top:6px}
+.msg.bad{border-color:var(--red)}
+.msg p{margin:6px 0 0}
+footer{border-top:1.5px solid var(--ink);font-size:14px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 48px}
+footer p{margin:0 0 6px}
+@media(max-width:1000px){.scene{grid-template-columns:1fr}.bot-panel{border-left:0;border-top:1.5px solid var(--ink)}.bot-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.bp-head{grid-column:1/-1}}
+@media(max-width:900px){.links a:not(.btn){display:none}.hero-top,.two,.formgrid,footer .wrap{grid-template-columns:1fr}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.prices{grid-template-columns:1fr}.price{border-left:0;border-top:1px solid var(--rule)}.price:first-child{border-top:0}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:600px){.links .btn{padding:0 14px}.net{grid-template-columns:1fr;gap:8px;padding:16px}.server{order:-1;margin-bottom:6px}.top::after,.bot::before{display:none}.seat{padding:10px 12px}.free{min-height:56px}.bot-panel{display:flex}.kit,.steps{grid-template-columns:1fr}.calc{grid-template-columns:1fr}.spec th{width:40%}form{padding:18px}.cta .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary::after{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Основное меню">
+  <div class="wrap">
+    <a class="brand" href="../"><i aria-hidden="true"></i>Мастерская ИИ-агентов</a>
+    <div class="links">
+      <a href="#mesto">Рабочее место</a>
+      <a href="#podklyuchenie">Подключение</a>
+      <a href="#ceny">Цены</a>
+      <a href="#voprosy">Вопросы</a>
+      <a class="btn" href="#zayavka">Заявка</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Рабочие места Claude для команды, которая не пишет код</h1>
+        <p class="notdev"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 9.2l2.6 2.5L13 6.3" fill="none" stroke="var(--red)" stroke-width="2"/></svg>Не для программистов. Задачу пишут по-русски, как коллеге, а Claude делает документ, таблицу, разбор или презентацию.</p>
+      </div>
+      <div>
+        <p class="lead">Юристы, продажи, аналитики и руководители работают с Claude в готовой среде. У каждого своё место на сервере с общими навыками команды. Подключение по приглашению через Телеграм, около 15 минут.</p>
+        <div class="cta">
+          <a class="btn" href="#zayavka">Обсудить команду</a>
+          <a class="btn ghost" href="#podklyuchenie">Как подключаем</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="scene">
+        <div class="net" aria-label="Схема: сервер команды и рабочие места сотрудников">
+          <div class="seat top"><span class="av">А</span><b>Анна</b><span class="who">юрист</span><span class="st"><span class="dot"></span>разбирает договор</span></div>
+          <div class="seat top"><span class="av">О</span><b>Олег</b><span class="who">продажи</span><span class="st"><span class="dot"></span>готовит КП</span></div>
+          <div class="seat top"><span class="av">М</span><b>Мария</b><span class="who">аналитик</span><span class="st"><span class="dot"></span>сводит таблицу</span></div>
+          <div class="server">
+            <div class="rack" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div><h3>Сервер команды</h3><small>у каждого своя папка, общие навыки и правила обновляются у всех сразу</small></div>
+            <div class="chips"><span>брифинг</span><span>разбор документов</span><span>таблицы и презентации</span><span>исследование</span><span>редактура</span><span>правила команды</span></div>
+          </div>
+          <div class="seat bot"><span class="av">И</span><b>Илья</b><span class="who">финансы</span><span class="st"><span class="dot"></span>проверяет счета</span></div>
+          <div class="seat bot"><span class="av">С</span><b>Света</b><span class="who">маркетинг</span><span class="st"><span class="dot wait"></span>ждёт подключения</span></div>
+          <div class="seat bot free"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6"/></svg>место свободно</div>
+        </div>
+        <div class="bot-panel" aria-label="Пример: бот руководителя">
+          <div class="bp-head"><span class="av">Р</span><div><b>Бот рабочих мест</b><small>для руководителя</small></div></div>
+          <div class="bubble">
+            <p>Места команды: 5 из 6.</p>
+            <ul class="rows">
+              <li><span class="dot"></span>Анна, юрист<span>подключена</span></li>
+              <li><span class="dot"></span>Олег, продажи<span>подключён</span></li>
+              <li><span class="dot"></span>Мария, аналитик<span>подключена</span></li>
+              <li><span class="dot"></span>Илья, финансы<span>подключён</span></li>
+              <li><span class="dot wait"></span>Света, маркетинг<span>приглашена</span></li>
+            </ul>
+          </div>
+          <div class="kb" aria-hidden="true"><span>Пригласить</span><span>Снять место</span></div>
+        </div>
+      </div>
+      <div class="facts">
+        <div><small>Кому</small><b>командам от 2 до 20 человек</b></div>
+        <div><small>Подключение сотрудника</small><b>около 15 минут, сам</b></div>
+        <div><small>Подписка Claude</small><b>ваша, оформляете сами</b></div>
+        <div><small>Цены</small><b>в рублях</b></div>
+      </div>
+    </div>
+    <p class="note">Пример: имена, роли и задачи условные.</p>
+  </div>
+</header>
+
+<section class="band alt" id="komu">
+  <div class="wrap two">
+    <div>
+      <h2>Что получает сотрудник</h2>
+      <ul class="ticks">
+        <li><b>Своё рабочее место</b>Окно VS Code на сервере, в нём Claude. Ничего не нужно ставить, кроме самого VS Code.</li>
+        <li><b>Навыки команды с первого дня</b>Брифинг, разбор документов, таблицы и презентации уже настроены. Не нужно учить подсказки.</li>
+        <li><b>Память о своей работе</b>Claude помнит решения и договорённости в папке сотрудника и не начинает каждый день с нуля.</li>
+        <li><b>Подключение без ИТ-отдела</b>Бот присылает шаги по одному и проверяет, что всё работает.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Что получает руководитель</h2>
+      <ul class="ticks">
+        <li><b>Список мест в Телеграме</b>Кто подключён, кто ещё нет, сколько мест свободно.</li>
+        <li><b>Пригласить и снять в два нажатия</b>Приглашение действует 72 часа. При снятии папка уходит в архив.</li>
+        <li><b>Одни правила для всех</b>Шаблоны, тон писем, порядок работы с документами. Меняете один раз, обновляется у всех.</li>
+        <li><b>Копии каждый день</b>Работа сотрудников не теряется, даже если что-то пошло не так.</li>
+      </ul>
+      <a class="btn ghost" href="#zayavka" style="margin-top:18px">Обсудить вашу команду</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mesto">
+  <div class="wrap">
+    <h2>Что внутри рабочего места</h2>
+    <p>Навыки, которые мы собрали и обкатали в своей работе. На встрече настраиваем состав под задачи вашей команды.</p>
+    <div class="kit">
+      <div><b>Второй мозг</b><span>Память в папке проекта: агент сам записывает решения и задачи, ищет по смыслу.</span></div>
+      <div><b>Утренний брифинг</b><span>Что горит, что обещали, что сегодня важно.</span></div>
+      <div><b>Разбор длинных документов</b><span>Договор, ТЗ, отчёт → суть, риски, вопросы. Может сделать видеообзор с голосом.</span></div>
+      <div><b>Документы, таблицы, презентации</b><span>Word, Excel, PowerPoint по описанию словами.</span></div>
+      <div><b>Исследование с источниками</b><span>Рынок, конкуренты, тема: отчёт со ссылками.</span></div>
+      <div><b>Редактура русского текста</b><span>Без канцелярита и следов нейросети.</span></div>
+      <div><b>Планирование недели</b><span>Приоритеты и порядок дел, а не список на сорок пунктов.</span></div>
+      <div><b>Инструменты мышления</b><span>ТРИЗ, первые принципы, поиск узкого места в процессе.</span></div>
+      <div><b>Свои страницы и боты</b><span>Лендинг, калькулятор, Телеграм-бот по описанию.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="podklyuchenie">
+  <div class="wrap">
+    <h2>Как подключаем команду</h2>
+    <ol class="steps">
+      <li><h3>Встреча</h3><p>30 минут: чем занимается команда, какие задачи отдавать Claude в первую очередь, кому нужны места.</p></li>
+      <li><h3>Навыки под вашу работу</h3><p>Настраиваем общие правила и шаблоны: ваши договоры, отчёты, тон переписки с клиентами.</p></li>
+      <li><h3>Приглашения</h3><p>Вы отправляете сотрудникам ссылки из бота. Каждый подключается сам, вы видите, кто уже в работе.</p></li>
+      <li><h3>Первая неделя с поддержкой</h3><p>Отвечаем на вопросы, разбираем первые задачи, правим навыки по ходу.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="bezopasnost">
+  <div class="wrap two">
+    <div>
+      <h2>Порядок и безопасность</h2>
+      <p>Рабочие места устроены так, чтобы сотрудник не мог ничего сломать ни себе, ни коллегам, а работа не терялась.</p>
+      <a class="btn ghost" href="#zayavka">Задать вопрос о безопасности</a>
+    </div>
+    <table class="spec">
+      <tr><th>Папки</th><td>У каждого своя, закрытая от коллег.</td></tr>
+      <tr><th>Права</th><td>У сотрудников нет прав администратора на сервере.</td></tr>
+      <tr><th>Копии</th><td>Три слоя: суточный архив на сервере, история версий и копия на другой машине.</td></tr>
+      <tr><th>Уход сотрудника</th><td>Место снимается сразу, папка уходит в архив и может перейти к преемнику.</td></tr>
+      <tr><th>Сервер</th><td>Наш или ваш. Нужен полный контроль — разворачиваем у вас.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band alt" id="ceny">
+  <div class="wrap">
+    <h2>Цены в рублях</h2>
+    <div class="prices">
+      <div class="price"><h3>Встреча</h3><div class="sum">0 ₽</div><p>30 минут: поймём, подходит ли формат вашей команде.</p><a class="btn ghost" href="#zayavka" data-pick="Встреча 30 минут">Записаться</a></div>
+      <div class="price"><h3>Подключение команды</h3><div class="sum">39 000 ₽</div><p>До 5 человек: навыки под вашу работу, приглашения, первая неделя поддержки.</p><a class="btn" href="#zayavka" data-pick="Команда до 5 человек">Подключить команду</a></div>
+      <div class="price"><h3>Рабочее место</h3><div class="sum">3 900 ₽ <small>в месяц</small></div><p>За человека: сервер, обновления навыков, копии, поддержка.</p><a class="btn ghost" href="#zayavka" data-pick="Больше 5 человек">Больше 5 человек</a></div>
+    </div>
+    <div class="calc">
+      <div>
+        <label for="c-n">Сколько человек в команде: <span id="c-nv">5</span></label>
+        <input type="range" id="c-n" min="2" max="20" value="5">
+      </div>
+      <div>
+        <output id="c-out" for="c-n">19 500 ₽ в месяц</output>
+        <small id="c-once">плюс 39 000 ₽ разово за подключение</small>
+      </div>
+    </div>
+    <p class="fine">Подписка Claude оплачивается отдельно, напрямую в Anthropic: Claude Team на компанию или личные Pro и Max. Мы не продаём места Anthropic.</p>
+  </div>
+</section>
+
+<section class="band" id="voprosy">
+  <div class="wrap">
+    <h2>Вопросы</h2>
+    <details><summary>Нужен ли нам свой ИТ-специалист?</summary><p>Нет. Сервер, обновления и копии ведём мы. Сотрудник подключается сам по приглашению: бот проводит его по шагам примерно за 15 минут.</p></details>
+    <details><summary>Нужно ли сотрудникам уметь программировать?</summary><p>Нет. Задачу пишут по-русски, как коллеге: подготовить договор, разобрать отчёт, собрать таблицу или презентацию. VS Code здесь просто окно, в котором работает Claude.</p></details>
+    <details><summary>Где хранятся данные команды?</summary><p>В рабочих папках сотрудников на сервере, у каждого своя закрытая папка. Запросы к модели уходят в Anthropic по вашей подписке Claude.</p></details>
+    <details><summary>Можно развернуть рабочие места на нашем сервере?</summary><p>Да. Если нужен полный контроль, ставим рабочие места на ваш сервер. Требования к серверу и условия обсуждаем на встрече.</p></details>
+    <details><summary>Что будет, если сотрудник уходит?</summary><p>Руководитель снимает место в боте в два нажатия. Доступ закрывается сразу, папка сотрудника уходит в архив, её можно передать преемнику.</p></details>
+    <details><summary>Чья подписка Claude?</summary><p>Ваша: Claude Team на компанию или личные Pro и Max. Подписку оформляете сами на claude.ai. Мы не продаём места Anthropic и не раздаём чужие аккаунты.</p></details>
+  </div>
+</section>
+
+<section class="band alt" id="zayavka">
+  <div class="wrap formgrid">
+    <div>
+      <h2>Расскажите о команде</h2>
+      <p>Ответим в течение рабочего дня и предложим время для встречи. Встреча бесплатная и ни к чему не обязывает.</p>
+      <ul class="objs">
+        <li><b>«У нас никто не разбирается в технике»</b><span>И не нужно. Бот ведёт каждого по шагам, а первую неделю мы на связи.</span></li>
+        <li><b>«А если что-то сломается?»</b><span>Сервер и копии на нас. Работа сотрудника хранится в трёх местах.</span></li>
+        <li><b>«Сколько это стоит на нашу команду?»</b><span>Посчитайте выше или напишите размер команды в заявке.</span></li>
+      </ul>
+    </div>
+    <form data-lead data-landing="dlya-komandy" novalidate>
+      <div class="f-fields">
+        <fieldset>
+          <legend>Что вас интересует</legend>
+          <div class="opts">
+            <label><input type="radio" name="option" value="Встреча 30 минут" checked> Встреча 30 минут</label>
+            <label><input type="radio" name="option" value="Команда до 5 человек"> Команда до 5 человек</label>
+            <label><input type="radio" name="option" value="Больше 5 человек"> Больше 5 человек</label>
+          </div>
+        </fieldset>
+        <div><label for="f-contact">Телеграм или рабочая почта</label><input type="text" id="f-contact" name="contact" autocomplete="email" required maxlength="120" placeholder="@username или name@company.com"></div>
+        <div><label for="f-name">Имя</label><input type="text" id="f-name" name="name" autocomplete="name" maxlength="120"></div>
+        <div><label for="f-msg">Компания и команда</label><textarea id="f-msg" name="message" maxlength="1500" placeholder="Компания, страна, сколько человек, чем занимаются"></textarea></div>
+        <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="consent" required><span>Даю согласие на обработку персональных данных по <a href="../privacy.html">политике</a></span></label>
+        <div><button class="btn" type="submit">Отправить заявку</button></div>
+      </div>
+      <div class="msg" data-ok hidden><strong>Заявка отправлена.</strong><p>Ответим в течение рабочего дня на указанный контакт.</p></div>
+      <div class="msg bad" data-fail hidden><strong>Заявку не удалось отправить.</strong><p>Напишите нам в Телеграм, это быстрее: <a data-tg href="#">открыть чат</a>.</p></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <p><strong>Мастерская ИИ-агентов</strong></p>
+      <p><a href="../privacy.html">Политика обработки персональных данных</a></p>
+    </div>
+    <div>
+      <p>Claude и Claude Code — товарные знаки Anthropic. Мы не связаны с Anthropic.</p>
+      <p>VS Code — товарный знак Microsoft. Мы не связаны с Microsoft.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const n = document.getElementById('c-n');
+  const nv = document.getElementById('c-nv');
+  const out = document.getElementById('c-out');
+  const once = document.getElementById('c-once');
+  const fmt = (x) => x.toLocaleString('ru-RU').replace(/ /g, ' ');
+  const calc = () => {
+    const k = +n.value;
+    nv.textContent = k;
+    out.textContent = fmt(k * 3900) + ' ₽ в месяц';
+    once.textContent = k <= 5 ? 'плюс 39 000 ₽ разово за подключение' : 'подключение больше 5 человек считаем на встрече';
+  };
+  n.addEventListener('input', calc);
+  calc();
+  for (const a of document.querySelectorAll('[data-pick]')) {
+    a.addEventListener('click', () => {
+      const r = document.querySelector(`input[name=option][value="${a.dataset.pick}"]`);
+      if (r) r.checked = true;
+    });
+  }
+}
+</script>
+<script src="../lead.js" defer></script>
+</body>
+</html>
