@@ -6,7 +6,7 @@
    Пока LEAD_ENDPOINT пустой или сервер недоступен — показываем ссылку на бота с меткой лендинга. */
 {
   const LEAD_ENDPOINT = 'https://srv1503603.hstgr.cloud/landings/lead';
-  const BOT = 'BOT_USERNAME';          // имя Телеграм-бота без @ — заполнить при запуске
+  const BOT = 'newagentmaster_bot';          // имя Телеграм-бота без @ — заполнить при запуске
   const METRIKA_ID = 0;                // номер счётчика Яндекс Метрики — заполнить при запуске
 
   // display:grid/flex у блоков формы перебивает атрибут hidden — возвращаем ему силу на всех страницах
