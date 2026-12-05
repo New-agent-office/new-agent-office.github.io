@@ -7,7 +7,7 @@
 {
   const LEAD_ENDPOINT = 'https://srv1503603.hstgr.cloud/landings/lead';
   const BOT = 'newagentmaster_bot';          // имя Телеграм-бота без @ — заполнить при запуске
-  const METRIKA_ID = 0;                // номер счётчика Яндекс Метрики — заполнить при запуске
+  const METRIKA_ID = 114901850;        // счётчик Яндекс Метрики; сам код счётчика стоит в <head> каждой страницы
 
   // display:grid/flex у блоков формы перебивает атрибут hidden — возвращаем ему силу на всех страницах
   const st = document.createElement('style');
@@ -83,13 +83,10 @@
     });
   }
 
-  if (METRIKA_ID) {
-    (function (m, e, t, r, i, k, a) {
-      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
-      m[i].l = 1 * new Date();
-      k = e.createElement(t); a = e.getElementsByTagName(t)[0];
-      k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
-    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
-    window.ym(METRIKA_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
-  }
+  // переход в Телеграм-бота (кнопки и ссылки t.me на любой странице) — отдельная цель
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest && ev.target.closest('a[href*="t.me/"]');
+    if (a) goal('tg_click');
+  });
+
 }
