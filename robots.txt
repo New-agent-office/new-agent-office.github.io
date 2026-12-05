@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /privacy.html
 
-Sitemap: https://rymarovich-hash.github.io/masterskaya-agentov/sitemap.xml
+Sitemap: https://new-agent-office.github.io/sitemap.xml
