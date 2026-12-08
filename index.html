@@ -4,46 +4,21 @@
 <meta charset="utf-8">
 <meta name="yandex-verification" content="5e721f31354804de">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мастерская ИИ-агентов — Claude без программирования</title>
+<title>ИИ-агенты на Claude Code для вашей команды</title>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Готовое рабочее место с Claude и ИИ-агентами для тех, кто не программирует: второй мозг, ассистент в Телеграм, вайб-кодинг, места для команды.">
+<meta name="description" content="Готовое рабочее место с ИИ-агентами на Claude Code для вашей команды: КП, ТЗ, отчёты и сценарии, результат на дашборде руководителя.">
 <link rel="canonical" href="https://new-agent-office.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="ИИ-агенты на Claude Code для вашей команды">
+<meta property="og:description" content="Готовое рабочее место с ИИ-агентами на Claude Code для вашей команды: КП, ТЗ, отчёты и сценарии, результат на дашборде руководителя.">
+<meta property="og:url" content="https://new-agent-office.github.io/">
+<meta property="og:site_name" content="Мастерская ИИ-агентов">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* VOICE  спокойная витрина мастерской, без продажи
-   IDEA   табличка у входа в мастерскую: пять дверей, за каждой своё дело
-   PICTURE полоса из пяти дверей-плиток разной высоты и цвета, каждая ведёт на лендинг
-   COLOUR белый, чернила #141414, пять цветов направлений, ночью #141414
-   TYPE   Unbounded 700 для названий + Golos Text
-   LAYOUT заголовок слева сверху, под ним во всю ширину пять колонок; на телефоне колонки в столбик */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#141414,#f1f1ef);--mute:light-dark(#5d5d58,#a9a9a3);--line:light-dark(#e4e4df,#2d2d2b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font:700 clamp(32px,5vw,52px)/1.05 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
-.lead{max-width:62ch;color:var(--mute);margin:0}
-.doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:40px;align-items:end}
-.door{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px 20px;border-radius:14px 14px 4px 4px;color:#111;text-decoration:none;min-height:var(--h);transition:transform .2s}
-.door:hover,.door:focus-visible{transform:translateY(-6px)}
-.door:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.door b{font:700 21px/1.15 Unbounded,system-ui,sans-serif;letter-spacing:-.01em}
-.door span{font-size:15px;line-height:1.45}
-.door i{font-style:normal;font-size:14px;font-weight:500;border-top:1.5px solid rgba(0,0,0,.25);padding-top:10px}
-.d1{background:#9ec5ff;--h:420px}.d2{background:#ffb38a;--h:360px}.d3{background:#ff8a65;--h:450px}.d4{background:#b9e769;--h:330px}.d5{background:#c9ccd3;--h:400px}
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:32px}
-.why h2{font:700 19px/1.2 Unbounded,system-ui,sans-serif;margin:0 0 8px}
-.why p{margin:0;color:var(--mute);font-size:16px}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-footer a{color:inherit}
-@media(max-width:900px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{min-height:220px}.d5{grid-column:span 2}.why{grid-template-columns:1fr;gap:20px}}
-@media(max-width:520px){.doors{grid-template-columns:1fr}.d5{grid-column:auto}.door{min-height:0}}
-@media(prefers-reduced-motion:reduce){.door{transition:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://new-agent-office.github.io/#org", "name": "Мастерская ИИ-агентов", "url": "https://new-agent-office.github.io/"}, {"@type": "Service", "name": "ИИ-агенты на Claude Code для вашей команды", "serviceType": "Рабочее место с ИИ-агентами на Claude Code для команды", "description": "Готовое рабочее место с ИИ-агентами на Claude Code для вашей команды: КП, ТЗ, отчёты и сценарии, результат на дашборде руководителя.", "provider": {"@id": "https://new-agent-office.github.io/#org"}, "url": "https://new-agent-office.github.io/", "areaServed": "RU"}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -59,31 +34,190 @@ footer a{color:inherit}
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>
+
+<nav class="top" aria-label="Основное меню"><div class="wrap"><a class="brand" href="./"><i aria-hidden="true"></i>Мастерская ИИ-агентов</a><div class="links"><details class="drop"><summary>Для вашей работы</summary><div class="drop-list"><a href="prodazhi/">Продажи</a><a href="marketing/">Маркетинг</a><a href="proekty-i-analitika/">Проекты и аналитика</a><a href="razrabotka/">Разработка</a></div></details><a href="cena/">Цена</a><a class="btn" href="#zayavka">Показать на моей задаче</a></div><details class="mob"><summary><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Меню</summary><div class="mob-list"><small>Для вашей работы</small><a class="sub" href="prodazhi/">Продажи</a><a class="sub" href="marketing/">Маркетинг</a><a class="sub" href="proekty-i-analitika/">Проекты и аналитика</a><a class="sub" href="razrabotka/">Разработка</a><a href="cena/">Цена</a><a class="btn" href="#zayavka">Показать на моей задаче</a></div></details></div></nav>
 <header class="band">
   <div class="wrap">
-    <h1>Мастерская ИИ-агентов</h1>
-    <p class="lead">Готовое рабочее место с Claude и набором навыков и агентов — для тех, кто не программирует. Пишете задачу по-русски, агент делает работу. Для русскоязычных за рубежом. Выберите, что вам ближе, — на каждой странице можно записаться на бесплатную встречу.</p>
-    <nav class="doors" aria-label="Направления">
-      <a class="door d1" href="claude-code/"><b>Рабочее место с ИИ-командой</b><span>Claude Code без программирования: документы, разборы, презентации, исследования.</span><i>Для руководителей и экспертов</i></a>
-      <a class="door d2" href="vtoroy-mozg/"><b>Второй мозг</b><span>Память на VS Code и Claude: агент ведёт записи и готовит утренний брифинг.</span><i>Для тех, у кого много дел</i></a>
-      <a class="door d3" href="ii-assistent/"><b>Ассистент в Телеграм</b><span>Знает ваши дела, присылает брифинг, раскладывает голосовые по задачам.</span><i>Для предпринимателей</i></a>
-      <a class="door d4" href="vaib-koding/"><b>Вайб-кодинг</b><span>Свой бот или сервис за выходные, без настройки и без опыта программирования.</span><i>Для тех, у кого есть идея</i></a>
-      <a class="door d5" href="dlya-komandy/"><b>Места для команды</b><span>Каждому сотруднику своё рабочее место с общими навыками команды.</span><i>Для компаний за рубежом</i></a>
-    </nav>
+    <p class="eyebrow">Claude Code для вашей команды</p>
+    <div class="hero-top">
+      <div>
+        <!-- Заголовок: выбор Елены (вариант 0). Варианты А–Г и право Романа предложить свой — docs/lena-zadanie, раздел 5а. -->
+        <h1>Готовый Claude Code, настроенный под рабочие задачи вашей команды</h1>
+      </div>
+      <div>
+        <p class="lead">Каждый сотрудник получает готового ИИ-помощника, который собирает коммерческие предложения, технические задания, отчёты и сценарии. Мы разворачиваем всё на вашем сервере, а вы видите, что сделано.<!-- TODO(dashboard): а вы видите результат на дашборде. --> <!-- TODO(srok): Подключение занимает несколько дней. --></p>
+        <div class="cta">
+          <div><a class="btn" href="#zayavka">Показать на моей задаче</a><span class="cta-note">30 минут, бесплатно</span></div>
+          <div><a class="btn ghost" href="#rabota">Посмотреть, что умеют помощники</a><span class="cta-note">&nbsp;</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="safe-h">Почему безопасно</p>
+    <ul class="safe">
+      <li>Ваши файлы лежат на вашем сервере, в вашей папке.</li>
+      <li>У каждого сотрудника свой доступ.</li>
+      <li>Вы можете забрать все документы целиком.</li>
+      <!-- TODO(safe4): блок скрыт до подтверждения -->
+    </ul>
   </div>
 </header>
-<section class="band">
-  <div class="wrap why">
-    <div><h2>Не для программистов</h2><p>Код писать не нужно. Подключение ведёт бот за 15 минут, дальше вы просто ставите задачи словами.</p></div>
-    <div><h2>Ваша подписка, наше рабочее место</h2><p>Подписку Claude вы оформляете сами. Мы даём сервер, навыки, подключение и сопровождение. Цены в рублях.</p></div>
-    <div><h2>Ваши данные — в вашей папке</h2><p>У каждого своя закрытая папка на рабочем месте, копии каждый день, всё можно забрать целиком.</p></div>
+
+<section class="band alt" id="rabota">
+  <div class="wrap">
+    <h2>Выберите свою работу</h2>
+    <div class="cards">
+      <a class="card" href="prodazhi/"><b>Продажи и заказчики</b><span>Помощник готовит коммерческое предложение и письмо, собирает протокол встречи и напоминает о следующем шаге.</span><i>Подробнее →</i></a>
+      <a class="card" href="marketing/"><b>Маркетинг и контент</b><span>Помощник пишет сценарий ролика, пост и описание продукта.</span><i>Подробнее →</i></a>
+      <a class="card" href="proekty-i-analitika/"><b>Проекты и аналитика</b><span>Помощник собирает техническое задание, обоснование и отчёт по вашим данным.</span><i>Подробнее →</i></a>
+      <a class="card" href="razrabotka/"><b>Разработка</b><span>Помощник проверяет код, пишет тесты и документацию внутри вашего проекта.<!-- TODO(integ_github): и работает с репозиторием на GitHub. --></span><i>Подробнее →</i></a>
+      <!-- скрыто: страница proizvodstvo не публикуется -->
+      <!-- скрыто: страница yuristy не публикуется -->
+      <!-- скрыто: страница rukovoditelyu не публикуется -->
+    </div>
+    <p class="after-cards"><!-- скрыто: страница it-bezopasnost не публикуется -->Нужна другая работа, например производство, снабжение или договоры? <a href="#zayavka">Расскажите о ней</a>, и мы покажем, что можно сделать.</p>
   </div>
 </section>
-<footer class="band">
-  <div class="wrap">
-    <span>Мастерская ИИ-агентов, 2026</span>
-    <a href="privacy.html">Политика обработки персональных данных</a>
+
+<section class="band" id="komu">
+  <div class="wrap two">
+    <div><h2>Кому подходит</h2></div>
+    <div>
+      <p>Рабочее место подходит небольшой компании целиком и отдельному подразделению большой компании: отделу продаж, маркетингу, проектному офису, команде разработки. Руководитель подключает свою команду и платит за места своих сотрудников.<!-- скрыто: страница it-bezopasnost не публикуется --></p>
+    </div>
   </div>
-</footer>
+</section>
+
+<!-- TODO(integ_crm, integ_tracker): блок скрыт до подтверждения -->
+
+<section class="band" id="kak-rabotaet">
+  <div class="wrap">
+    <h2>Как это работает</h2>
+    <ol class="steps">
+      <li><h3>Встреча</h3><p>Мы встречаемся на полчаса, вы называете задачу, а мы показываем, как помощник её выполняет.</p></li>
+      <li><h3>Рабочее место</h3><p>Мы разворачиваем рабочее место на вашем сервере или арендуем сервер для вас и подключаем сотрудников.</p></li>
+      <li><h3>Работа</h3><p>Сотрудники ставят задачи помощнику, как коллеге, а мы следим, чтобы всё работало, и отвечаем на вопросы.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="chto-vy-poluchaete">
+  <div class="wrap two">
+    <div>
+      <h2>Что вы получаете</h2>
+      <ul class="ticks">
+        <li>Рабочее место для каждого сотрудника на вашем сервере.</li>
+        <li>Готовый набор помощников для вашей работы.</li>
+        <li>Обучающий курс «Что такое Second Brain и как он работает».</li>
+        <li>Техническую поддержку.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Что не входит</h2>
+      <p>Мы не настраиваем помощников под каждую вашу задачу: это отдельная консультация с отдельной ценой.</p>
+      <p>Помощник готовит документ, а проверяет его сотрудник.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TODO(dashboard): блок скрыт до подтверждения -->
+
+
+<section class="band" id="otlichie">
+  <div class="wrap two">
+    <div><h2>Чем это отличается</h2></div>
+    <div>
+      <!-- TODO: граница с конструкторами уточняется по ответу Романа на вопрос 33 (задание Елены). Названия конструкторов не упоминаем. -->
+      <p>Конструктор автоматизации связывает системы между собой по схеме: пришло письмо, создалась запись, ушло уведомление. Для повторяющихся потоков это хороший инструмент, но схему должен собрать и поддерживать специалист.</p>
+      <p>Наше рабочее место делает другую работу: помощник берёт задачу сотрудника, читает его документы и готовит коммерческое предложение, техническое задание или отчёт. Сотруднику не нужно ничего рисовать, он ставит задачу словами и проверяет результат.</p>
+      <p><!-- TODO(integ_crm, integ_tracker): Помощник тоже умеет работать в ваших системах: он читает данные, делает записи и ведёт задачи по просьбе сотрудника. -->Постоянные потоки между системами без участия человека лучше строить конструктором автоматизации, он может работать рядом с нашим рабочим местом.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cena">
+  <div class="wrap two">
+    <div><h2>Цена</h2></div>
+    <div>
+      <p>Подключение рабочего места стоит 30 000 ₽ за сотрудника, один раз. Дальше 20 000 ₽ в месяц за каждого сотрудника: в эту сумму входит доступ к Claude, рабочее место и поддержка.<!-- TODO(monthly): доступ к Claude, рабочее место, обновления набора и поддержка. --></p>
+      <p>Для команды из пяти человек это 150 000 ₽ при подключении и 100 000 ₽ в месяц.</p>
+      <p class="more">Подробные условия и калькулятор окупаемости на странице <a href="cena/">«Цена и условия»</a>. <a href="cena/#voprosy">Вопросы и ответы</a>.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- TODO(urlico): блок скрыт до подтверждения -->
+
+<section class="band alt" id="zayavka">
+  <div class="wrap formgrid">
+    <div>
+      <h2>Покажем на вашей задаче</h2>
+      <p>Мы встречаемся на полчаса, вы называете задачу, а мы показываем, как помощник её выполняет.</p>
+      <p class="cta-note">30 минут, бесплатно</p>
+    </div>
+    <form data-lead data-landing="glavnaya" novalidate>
+      <div class="f-fields">
+        <div><label for="f-name">Имя</label><input type="text" id="f-name" name="name" autocomplete="name" maxlength="120"></div>
+        <fieldset>
+          <legend>Ваша роль</legend>
+          <div class="opts">
+            <label><input type="radio" name="role" value="Руководитель" checked> Руководитель</label>
+            <label><input type="radio" name="role" value="ИТ или безопасность"> ИТ или безопасность</label>
+            <label><input type="radio" name="role" value="Специалист"> Специалист</label>
+          </div>
+        </fieldset>
+        <div><label for="f-contact">Как с вами связаться</label><input type="text" id="f-contact" name="contact" autocomplete="email" required maxlength="120" placeholder="Телеграм или почта"></div>
+        <div><label for="f-company">Чем занимается компания, а если вы в большой компании, для какого подразделения</label><textarea id="f-company" name="company" maxlength="600"></textarea></div>
+        <fieldset>
+          <legend>Сколько человек в команде</legend>
+          <div class="opts">
+            <label><input type="radio" name="team" value="до 5"> до 5</label>
+            <label><input type="radio" name="team" value="от 6 до 20"> от 6 до 20</label>
+            <label><input type="radio" name="team" value="больше 20"> больше 20</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Что хотите ускорить</legend>
+          <div class="opts">
+            <label><input type="checkbox" name="area" value="Продажи"> Продажи</label>
+            <label><input type="checkbox" name="area" value="Маркетинг"> Маркетинг</label>
+            <label><input type="checkbox" name="area" value="Проекты и аналитика"> Проекты и аналитика</label>
+            <label><input type="checkbox" name="area" value="Разработка"> Разработка</label>
+            <label><input type="checkbox" name="area" value="Другое"> Другое</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Есть ли у вас сервер</legend>
+          <div class="opts">
+            <label><input type="radio" name="server" value="да"> да</label>
+            <label><input type="radio" name="server" value="нет"> нет</label>
+            <label><input type="radio" name="server" value="не знаю"> не знаю</label>
+          </div>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label for="f-web">Сайт</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="consent" required><span>Даю согласие на обработку персональных данных по <a href="privacy.html">политике</a></span></label>
+        <div><button class="btn" type="submit">Показать на моей задаче</button></div>
+        <p class="f-tm">Claude и Claude Code — товарные знаки Anthropic. Мы не связаны с Anthropic.</p>
+      </div>
+      <div class="msg" data-ok hidden><strong>Заявка отправлена.</strong><p>Ответим в течение рабочего дня на указанный контакт.</p></div>
+      <div class="msg bad" data-fail hidden><strong>Заявку не удалось отправить.</strong><p>Напишите нам в Телеграм: <a data-tg href="https://t.me/newagentmaster_bot">открыть чат</a>.</p></div>
+    </form>
+  </div>
+</section>
+
+
+<section class="band" id="kak-ustroeno">
+  <div class="wrap two">
+    <div><h2>Как это устроено</h2></div>
+    <div>
+      <p>Рабочее место состоит из среды VS Code с Claude Code на вашем сервере. VS Code — бесплатный редактор, в котором сотрудник открывает папку со своими документами. Claude Code — инструмент Anthropic, внутри которого работают ИИ-помощники. Программировать сотруднику не нужно: он ставит задачу словами, как коллеге.</p>
+      <p>Мы устанавливаем среду, заводим учётные записи, кладём в папки готовый набор помощников, настраиваем копии и следим, чтобы всё работало.</p>
+    </div>
+  </div>
+</section>
+
+
+<footer class="band"><div class="wrap"><div><p><strong>Мастерская ИИ-агентов</strong></p><p><a href="privacy.html">Политика обработки персональных данных</a></p></div><div><p>Claude и Claude Code — товарные знаки Anthropic. Мы не связаны с Anthropic.</p><p>VS Code — товарный знак Microsoft. Мы не связаны с Microsoft.</p></div><nav class="fnav" aria-label="Страницы сайта"><a href="prodazhi/">Продажи</a><a href="marketing/">Маркетинг</a><a href="proekty-i-analitika/">Проекты и аналитика</a><a href="razrabotka/">Разработка</a><a href="cena/">Цена</a><a href="cena/#voprosy">Вопросы и ответы</a></nav></div></footer>
+<script src="lead.js" defer></script>
 </body>
 </html>

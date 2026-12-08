@@ -41,12 +41,19 @@
       ev.preventDefault();
       if (!form.reportValidity()) return;
       const d = new FormData(form);
+      // поля формы v3 (роль, компания, команда, задачи, сервер) приёмник отдельно не знает —
+      // складываем их в текст заявки строками «Поле: значение», механика отправки та же
+      const extra = [['role', 'Роль'], ['company', 'Компания'], ['team', 'Команда'], ['area', 'Ускорить'], ['server', 'Сервер']]
+        .map(([k, label]) => [label, d.getAll(k).map((v) => String(v).trim()).filter(Boolean).join(', ')])
+        .filter(([, v]) => v)
+        .map(([label, v]) => `${label}: ${v}`);
+      const message = [...extra, String(d.get('message') || '').trim()].filter(Boolean).join('\n');
       const payload = {
         landing,
         name: String(d.get('name') || '').trim().slice(0, 120),
         contact: String(d.get('contact') || '').trim().slice(0, 120),
-        message: String(d.get('message') || '').trim().slice(0, 1500),
-        option: String(d.get('option') || '').slice(0, 120),
+        message: message.slice(0, 1500),
+        option: String(d.get('option') || d.get('team') || '').slice(0, 120),
         consent: d.get('consent') === 'on',
         website: String(d.get('website') || ''), // поле-ловушка для ботов, если на странице есть
 
