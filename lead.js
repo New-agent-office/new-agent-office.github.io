@@ -41,9 +41,9 @@
       ev.preventDefault();
       if (!form.reportValidity()) return;
       const d = new FormData(form);
-      // поля формы v3 (роль, компания, команда, задачи, сервер) приёмник отдельно не знает —
+      // поля формы v3 (роль, компания, команда, задачи, сервер; на посадочной ещё CRM и способ) приёмник отдельно не знает —
       // складываем их в текст заявки строками «Поле: значение», механика отправки та же
-      const extra = [['role', 'Роль'], ['company', 'Компания'], ['team', 'Команда'], ['area', 'Ускорить'], ['server', 'Сервер']]
+      const extra = [['role', 'Роль'], ['company', 'Компания'], ['team', 'Команда'], ['area', 'Ускорить'], ['server', 'Сервер'], ['crm', 'CRM'], ['need', 'Нужно']]
         .map(([k, label]) => [label, d.getAll(k).map((v) => String(v).trim()).filter(Boolean).join(', ')])
         .filter(([, v]) => v)
         .map(([label, v]) => `${label}: ${v}`);

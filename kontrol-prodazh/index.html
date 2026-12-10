@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="5e721f31354804de">
+<title>Claude Code для коммерческого директора: контроль продаж</title>
+<meta name="description" content="Claude Code для отдела продаж: каждое утро видно, что горит в воронке, какие сделки зависли и что обещали клиентам. Помощник работает с вашей CRM.">
+<link rel="canonical" href="https://new-agent-office.github.io/kontrol-prodazh/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Claude Code для коммерческого директора: продажи под контролем с утра">
+<meta property="og:description" content="Утренний разбор воронки, зависшие сделки, проверка действий менеджеров и итоги встреч в CRM. Рабочее место на Claude Code или помощники под ключ.">
+<meta property="og:url" content="https://new-agent-office.github.io/kontrol-prodazh/">
+<meta property="og:site_name" content="Мастерская ИИ-агентов">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+/* Палитра сайта: кобальт и бледно-голубые полосы. Идея вёрстки: каждая работа помощника показана рядом с дашбордом, который руководитель увидит у себя. */
+:root{
+  --bg:#ffffff; --ink:#0e1530; --mute:#4a5275; --acc:#2340d9; --cta:#2340d9; --cta-ink:#ffffff;
+  --panel:#eef1fd; --rule:#d5dbf5; --card:#ffffff;
+  --ok:#1a7f37; --warn:#b26b00; --bad:#c62828; --ok-bg:#e6f4ea; --warn-bg:#fff3dc; --bad-bg:#fdeaea;
+  --f-display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1230; --ink:#e8ecff; --mute:#a9b2da; --acc:#9fb2ff; --cta:#3352ea; --cta-ink:#ffffff;
+    --panel:#111a45; --rule:#26306a; --card:#0f1a4d;
+    --ok:#5fd08a; --warn:#f0b255; --bad:#ff8a8a; --ok-bg:#12382a; --warn-bg:#3a2d0f; --bad-bg:#3d1c24;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1230; --ink:#e8ecff; --mute:#a9b2da; --acc:#9fb2ff; --cta:#3352ea; --cta-ink:#ffffff;
+  --panel:#111a45; --rule:#26306a; --card:#0f1a4d;
+  --ok:#5fd08a; --warn:#f0b255; --bad:#ff8a8a; --ok-bg:#12382a; --warn-bg:#3a2d0f; --bad-bg:#3d1c24;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.4vw,54px);max-width:17em}
+h2{font-size:clamp(28px,3.3vw,40px);margin-bottom:16px}
+h3{font-size:22px;line-height:1.2;margin-bottom:10px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--acc);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,5vw,76px) max(5vw,16px)}
+.alt{background:var(--panel)}
+.eyebrow{font:600 13px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+.lead{font-size:19px;color:var(--mute);max-width:56ch}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+
+/* меню */
+nav.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px max(5vw,16px)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font:600 19px var(--f-display);color:var(--ink);text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+.links a[aria-current="page"]{color:var(--ink);border-color:var(--acc)}
+.links a:hover{color:var(--ink)}
+.links .soon{color:var(--mute);font-size:15px;padding:6px 0;opacity:.7;cursor:default}
+.btn{display:inline-block;background:var(--cta);color:var(--cta-ink);font:500 16px var(--f-body);padding:12px 20px;border:0;border-radius:8px;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.small{padding:8px 14px;font-size:14px}
+.toggle{font:500 13px var(--f-body);background:transparent;color:var(--mute);border:1px dashed var(--rule);border-radius:6px;padding:6px 10px;cursor:pointer}
+.toggle[aria-pressed="true"]{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+body.review .tbc{background:var(--warn-bg);box-shadow:0 0 0 2px var(--warn-bg),0 0 0 3px var(--warn);border-radius:3px}
+
+/* первый экран */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
+.only-review{display:none}
+body.review .only-review{display:flex}
+#hvar{flex-wrap:wrap;gap:6px;margin:0 0 14px}
+#hvar button{font:500 12px var(--f-body);border:1px solid var(--warn);background:var(--warn-bg);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer}
+#hvar button[aria-pressed="true"]{background:var(--cta);color:var(--cta-ink);border-color:var(--cta)}
+.hero h1{font-size:clamp(30px,3.7vw,46px)}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero .fine{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* дашборд-карточка */
+.dash{background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(35,64,217,.35);overflow:hidden}
+.dash-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--panel);flex-wrap:wrap}
+.dash-h b{font:600 15px var(--f-body)}
+.dash-h .tag{margin-left:auto;font-size:12px;color:var(--mute);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;background:var(--card)}
+.dash-b{padding:16px}
+.prompt{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-bottom:14px}
+.prompt i{font-style:normal;color:var(--acc);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tile{border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.tile .n{font:600 28px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.tile .l{font-size:13px;color:var(--mute);margin-top:4px}
+.tile.bad .n{color:var(--bad)} .tile.warn .n{color:var(--warn)}
+.deal{border:1px solid var(--rule);border-left-width:5px;border-radius:8px;margin-bottom:8px;background:var(--card)}
+.deal.bad{border-left-color:var(--bad)} .deal.warn{border-left-color:var(--warn)} .deal.ok{border-left-color:var(--ok)}
+.deal summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 12px;align-items:center}
+.deal summary::-webkit-details-marker{display:none}
+.deal .t{font-weight:500;font-size:15px}
+.deal .s{grid-column:1/2;font-size:13px;color:var(--mute)}
+.deal .sum{font:600 15px var(--f-body);font-variant-numeric:tabular-nums;text-align:right}
+.chip{display:inline-block;font:600 12px var(--f-body);padding:2px 8px;border-radius:999px}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.neu{background:var(--panel);color:var(--mute)}
+.deal .more{padding:0 12px 12px;font-size:14px;color:var(--ink)}
+.deal .more p{margin:0 0 6px;max-width:none}
+.deal .more b{color:var(--mute);font-weight:500}
+.dnote{font-size:12px;color:var(--mute);margin:10px 0 0}
+
+/* блок «вопросы руководителя» */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.q{border-top:3px solid var(--acc);padding-top:12px}
+.q .qq{font:600 21px/1.15 var(--f-display);margin-bottom:8px}
+.q p{font-size:15px;color:var(--mute);margin:0}
+
+/* строки «работа + дашборд» */
+.row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--rule)}
+.row:first-of-type{border-top:0}
+.row.flip .txt{order:2}
+.num{font:600 14px var(--f-display);color:var(--acc);letter-spacing:.08em}
+.ba{display:grid;gap:8px;margin:14px 0}
+.ba div{border-left:3px solid var(--rule);padding:2px 0 2px 12px;font-size:15px}
+.ba div.now{border-color:var(--acc)}
+.ba b{display:block;font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.ba .now b{color:var(--acc)}
+.who{font-size:14px;color:var(--mute);margin-top:6px}
+
+/* воронка */
+.fun{display:grid;gap:7px}
+.fr{display:grid;grid-template-columns:118px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.fr .bar{height:22px;background:var(--panel);border-radius:5px;overflow:hidden}
+.fr .bar i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.fr .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.fr span:first-child{color:var(--mute)}
+
+/* КП */
+.doc{border:1px solid var(--rule);border-radius:10px;padding:14px;font-size:14px}
+.doc h4{margin:0 0 2px;font:600 16px var(--f-body)}
+.doc .meta{color:var(--mute);font-size:13px;margin-bottom:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font-weight:500;color:var(--mute);font-size:12px;border-bottom:1px solid var(--rule);padding:6px 6px 6px 0}
+.tbl td{padding:7px 6px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl td.r,.tbl th.r{text-align:right;padding-right:0}
+.checks{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px}
+.checks .m{font-weight:700}
+.checks .ok .m{color:var(--ok)} .checks .q2 .m{color:var(--warn)}
+.vbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.vbar .dnote{margin:0;flex:1 1 220px}
+.btn:disabled{opacity:.6;cursor:default}
+.stamp{display:inline-block;margin-top:12px;font-size:13px;color:var(--mute)}
+
+/* встреча */
+.tl{list-style:none;margin:0 0 12px;padding:0 0 0 14px;border-left:2px solid var(--rule);display:grid;gap:10px;font-size:14px}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.tl time{display:block;color:var(--mute);font-size:12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols h5{margin:0 0 6px;font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.cols ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px}
+.say{border-left:3px solid var(--rule);padding:2px 0 2px 10px;color:var(--mute);font-size:14px;margin:0 0 10px;max-width:none}
+.say b{color:var(--ink);font-weight:500}
+.task{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.task input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--cta)}
+.task label{cursor:pointer}
+.task small{display:block;color:var(--mute);font-size:12px}
+.task.done label{text-decoration:line-through;color:var(--mute)}
+.prog{font-size:13px;color:var(--mute);margin-top:10px}
+
+/* задачи по менеджерам */
+.mgr{display:grid;gap:10px}
+.mr{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.mr .st{display:flex;height:22px;border-radius:5px;overflow:hidden;background:var(--panel)}
+.mr .st i{display:block;height:100%}
+.mr .st .d{background:var(--ok)} .mr .st .w{background:var(--acc)} .mr .st .o{background:var(--bad)}
+.mr .v{text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+
+/* прогноз */
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.seg button{font:500 13px var(--f-body);background:var(--card);color:var(--mute);border:0;padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--cta);color:var(--cta-ink)}
+.fc{position:relative;height:34px;background:var(--panel);border-radius:7px;overflow:hidden;margin:8px 0 6px}
+.fc i{position:absolute;top:0;bottom:0;display:block}
+.fc .a{left:0;background:var(--ok)} .fc .b{background:var(--acc)}
+.plan{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.fcl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.big{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 4px}
+.big div .n{font:600 30px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.big div .l{font-size:13px;color:var(--mute)}
+.gap-bad{color:var(--bad)} .gap-ok{color:var(--ok)}
+
+/* цена */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pbox{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.pbox .pp{font:600 38px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.pbox .pp small{font:400 15px var(--f-body);color:var(--mute)}
+.calc{display:grid;gap:12px;margin-top:6px}
+.calc label{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:15px}
+.calc input[type=number]{font:500 16px var(--f-body);padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.res{border-top:1px solid var(--rule);margin-top:6px;padding-top:12px;display:grid;gap:6px;font-size:15px}
+.res div{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.res .tot{font-weight:600;font-size:17px}
+
+/* как устроено, вопросы, форма */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.how div{border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:14px;font-size:15px}
+.how b{display:block;font:600 18px var(--f-display);margin-bottom:4px}
+.faq details{border-bottom:1px solid var(--rule);padding:12px 0}
+.faq summary{cursor:pointer;font:600 19px var(--f-display);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:10px 0 0;color:var(--mute)}
+form.lead-form{display:grid;gap:14px;max-width:640px}
+.lead-form label{display:grid;gap:4px;font-size:15px}
+.lead-form input[type=text],.lead-form select{font:16px var(--f-body);padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.lead-form .chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--mute)}
+.lead-form .chk input{margin-top:4px;accent-color:var(--cta)}
+.ok-msg{display:none;border:1px solid var(--ok);background:var(--ok-bg);color:var(--ink);border-radius:10px;padding:14px;max-width:640px}
+footer{border-top:1px solid var(--rule);padding:28px max(5vw,16px);font-size:13px;color:var(--mute)}
+footer p{max-width:none;margin:0 0 6px}
+
+.grp{font:600 13px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:34px 0 0}
+.grp + .row{border-top:0}
+.grp-note{font-size:17px;max-width:72ch;margin:8px 0 0}
+/* два способа */
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.way{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.way.acc{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.way h3{font-size:26px;margin:0}
+.way .wl{font-size:17px;margin:0}
+.way .k{font:600 11px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:6px 0 -4px}
+.way p{font-size:15px;margin:0}
+.way .wp{font:600 18px/1.3 var(--f-display);color:var(--ink)}
+.way .btn{align-self:flex-start;margin-top:2px}
+.way .res2{margin-top:auto;border-top:1px solid var(--rule);padding-top:12px;font-size:15px}
+@media (max-width:960px){.ways{grid-template-columns:1fr}}
+/* результаты работы в CRM */
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.out{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.out h3{font-size:21px;margin:0}
+.out .k{font:600 11px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 3px}
+.out p{font-size:15px;margin:0}
+.out .pain p{color:var(--mute)}
+.out .get{border-top:1px solid var(--rule);padding-top:10px}
+.out .who2{margin-top:auto;font-size:13px;color:var(--acc);font-weight:500}
+.out.conn{background:var(--panel)}
+.out.conn .chips{margin:0}
+@media (max-width:960px){.outs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.outs{grid-template-columns:1fr}}
+/* подключение к CRM, роли, доверие */
+.integ{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.crmchip{font:500 15px var(--f-body);border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:8px 14px}
+.crmchip.ours{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.crmchip small{display:block;font-size:11px;color:var(--acc);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.crmchip.muted{color:var(--mute);border-style:dashed}
+.ilist{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:10px}
+.ilist li{border-left:3px solid var(--acc);padding:2px 0 2px 12px;font-size:15px}
+.ilist b{display:block;font:600 17px var(--f-display);margin-bottom:2px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.role{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.role h3{font-size:21px}
+.role .for{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.role p{font-size:15px;color:var(--mute);margin:0 0 8px}
+.role p:last-child{margin:0}
+.sub{margin-top:40px}
+.own{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.own div{border-top:3px solid var(--acc);padding-top:10px;font-size:15px;color:var(--mute)}
+.own b{display:block;color:var(--ink);font:600 18px var(--f-display);margin-bottom:4px}
+.steps{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:10px;max-width:640px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;font-size:16px;align-items:start}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--cta);color:var(--cta-ink);display:grid;place-items:center;font:600 15px var(--f-display)}
+@media (max-width:960px){
+  .integ,.roles{grid-template-columns:1fr}
+  .own{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){.own{grid-template-columns:1fr}}
+@media (max-width:960px){
+  .hero,.row,.price{grid-template-columns:1fr}
+  .row.flip .txt{order:0}
+  .grid4,.how{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid4,.how,.cols{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .tile .n{font-size:22px}
+  .fr{grid-template-columns:92px minmax(0,1fr) 78px}
+  .mr{grid-template-columns:70px minmax(0,1fr) 52px}
+  .calc label{grid-template-columns:1fr}
+  .links{display:none}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://new-agent-office.github.io/#org", "name": "Мастерская ИИ-агентов", "url": "https://new-agent-office.github.io/"}, {"@type": "Service", "name": "Claude Code для коммерческого директора: контроль продаж", "serviceType": "Рабочее место с ИИ-агентами на Claude Code для отдела продаж", "description": "Claude Code для отдела продаж: каждое утро видно, что горит в воронке, какие сделки зависли и что обещали клиентам. Помощник работает с вашей CRM.", "provider": {"@id": "https://new-agent-office.github.io/#org"}, "url": "https://new-agent-office.github.io/kontrol-prodazh/", "areaServed": "RU"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Кто настраивает помощников под нашу воронку: мы или вы?", "acceptedAnswer": {"@type": "Answer", "text": "Вы выбираете. На рабочем месте помощников можно настроить самим, если у вас есть сотрудник, готовый этим заняться. Если нет, наш специалист настроит помощников под вашу CRM, шаблоны и правила отдела за отдельную плату. Рабочее место при этом остаётся тем же, и начать можно с первого способа."}}, {"@type": "Question", "name": "Можем ли мы сами создавать помощников под свои задачи?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Рабочее место для этого и предназначено: сотрудник описывает задачу словами, задаёт правила и шаблоны, и помощник начинает работать. Так можно создать помощника под любую новую задачу, например, для тендерных предложений или анализа потерянных сделок, и менять его, когда задачи меняются. Настройки остаются в ваших файлах на вашем сервере."}}, {"@type": "Question", "name": "Какие CRM подключаются и нужно ли менять нашу?", "acceptedAnswer": {"@type": "Answer", "text": "Менять не нужно. CRM остаётся местом, где менеджеры ведут сделки. Помощник читает из неё воронку и готовит материалы. Мы подключаем любую CRM, у которой есть ключ доступа: например, amoCRM, Битрикс24, 1С:CRM, Мегаплан, RetailCRM, Salesforce или HubSpot. Записывать протокол и задачи в карточку помощник может сам или только после подтверждения менеджера, режим выбираете вы. Если CRM нет, начинаем с таблицы."}}, {"@type": "Question", "name": "Безопасно ли давать помощнику базу клиентов?", "acceptedAnswer": {"@type": "Answer", "text": "Ваши файлы лежат на вашем сервере, и у каждого сотрудника свой доступ. Запросы обрабатывает сервис Claude, поэтому вы решаете, какие данные из CRM помощник получает. Для начала можно передавать данные о компаниях без телефонов и фамилий контактов. Правила мы фиксируем в настройках рабочего места вместе с вашим специалистом по информационной безопасности."}}, {"@type": "Question", "name": "Менеджеры не станут этим пользоваться. Что тогда?", "acceptedAnswer": {"@type": "Answer", "text": "Помощник встроен в работу, которую менеджер делает и так: предложение, письмо, протокол. Новых форм и отчётов для него нет, а результат руководитель видит в готовых документах и панелях. Когда руководитель сам работает с помощником, планка для команды растёт, и менеджерам проще освоить инструмент, чем отставать."}}, {"@type": "Question", "name": "Помощник может написать клиенту что-то неверное?", "acceptedAnswer": {"@type": "Answer", "text": "Он готовит черновик, а отправляет менеджер после проверки. К предложениям помощник добавляет собственную проверку расчётов и условий, но решение и ответственность остаются у человека."}}, {"@type": "Question", "name": "Помощник отправляет письма и предложения клиентам сам?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Он готовит черновик, а менеджер проверяет и отправляет. Ответственность за документ остаётся у человека."}}, {"@type": "Question", "name": "Менеджерам нужно уметь программировать?", "acceptedAnswer": {"@type": "Answer", "text": "Не нужно. Сотрудник пишет задачу обычными словами. Мы показываем команде, как ставить задачи, в первый же день."}}, {"@type": "Question", "name": "Что такое Claude Code?", "acceptedAnswer": {"@type": "Answer", "text": "Это инструмент компании Anthropic, внутри которого работают ИИ-помощники. Вам не нужно разбираться в нём: мы разворачиваем для вас рабочее место."}}, {"@type": "Question", "name": "Что, если мы решим остановиться?", "acceptedAnswer": {"@type": "Answer", "text": "Подписка продлевается по кварталам. Если вы решите остановиться, вы получаете архив своей папки со всеми документами."}}, {"@type": "Question", "name": "'+d.t+' '+d.chip+''+d.sum+''+d.s+'", "acceptedAnswer": {"@type": "Answer", "text": "Почему: '+d.why+'Следующий шаг: '+d.next+'"}}]}]}</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114901850', 'ym');
+
+    ym(114901850, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114901850" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+
+<nav class="top" aria-label="Основное меню">
+  <div class="wrap">
+    <a class="brand" href="../">Мастерская ИИ-агентов</a>
+    <div class="links">
+      <a href="#top" aria-current="page">Продажи</a>
+      <a href="../marketing/">Маркетинг</a>
+      <a href="../proekty-i-analitika/">Проекты и аналитика</a>
+      <a href="../razrabotka/">Разработка</a>
+      <a href="#price">Цена</a>
+    </div>
+    <a class="btn small" href="#form">Оставить заявку</a>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Claude Code для отдела продаж</p>
+      <h1 id="h1">Claude Code для коммерческого директора: продажи под контролем с утра, а зависшие сделки видны до потери клиента</h1>
+      <p class="lead" style="margin-top:18px">Обычно руководитель узнаёт о проблеме в продажах после того, как сделка уже потеряна. Автоматизируйте контроль с помощью Claude Code и получайте данные по воронке каждое утро сами, за одну минуту. Вы раньше замечаете зависшие деньги и слабые места в работе менеджеров, а значит повышаете эффективность отдела и прибыль компании. Менеджеры при этом тратят меньше времени на рутину и больше звонят клиентам.</p>
+      <div class="actions">
+        <a class="btn" href="#form">Оставить заявку</a>
+        <a class="btn ghost" href="#rabota">Посмотреть, как это выглядит</a>
+      </div>
+      <p class="fine">На рабочем месте ваша команда сама создаёт помощников под свои задачи и настраивает их. Если нужно быстрее, наш специалист настроит помощников под ключ.</p>
+      <p class="fine" style="margin-top:6px">Справа пример того, что руководитель отдела продаж видит утром. Данные условные, названия вымышлены.</p>
+    </div>
+
+    <div class="dash" aria-label="Пример утреннего разбора воронки">
+      <div class="dash-h"><b>Утро руководителя продаж</b><span>среда, 9 декабря</span><span class="tag">Пример на условных данных</span></div>
+      <div class="dash-b">
+        <div class="prompt"><i>&gt;</i><span>Что горит в воронке сегодня и что мы обещали клиентам и не сделали?</span></div>
+        <div class="tiles">
+          <div class="tile bad"><div class="n" id="h-hot">2</div><div class="l">сделки горят</div></div>
+          <div class="tile warn"><div class="n" id="h-stuck">2</div><div class="l">зависли</div></div>
+          <div class="tile"><div class="n">1</div><div class="l">встреча сегодня</div></div>
+        </div>
+        <div id="hero-deals"></div>
+        <p class="dnote">Нажмите на сделку, чтобы увидеть причину и следующий шаг.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" aria-labelledby="dir">
+  <div class="wrap">
+    <p class="eyebrow">Руководителю отдела продаж и коммерческому директору</p>
+    <h2 id="dir">Четыре вопроса, на которые вы отвечаете каждое утро</h2>
+    <p class="lead">Сейчас ответы собираются из CRM, таблиц и разговоров с менеджерами. Помощник собирает их заранее, а вы начинаете день с решений.</p>
+    <div class="grid4">
+      <div class="q"><div class="qq">Что горит сегодня?</div><p>Помощник находит сделки, где сорван срок, не назначен следующий шаг или клиент молчит. К каждой он пишет причину и предлагает действие.</p></div>
+      <div class="q"><div class="qq">Что мы обещали и не сделали?</div><p>Помощник сверяет протоколы встреч и письма с задачами и показывает обещания клиентам, у которых нет исполнителя или срока.</p></div>
+      <div class="q"><div class="qq">Закроем ли мы план?</div><p>Прогноз считается по вашим вероятностям этапов. Разрыв до плана виден в рублях, и вы можете сравнить осторожный и оптимистичный сценарии.</p></div>
+      <div class="q"><div class="qq">Кто из менеджеров простаивает?</div><p>Помощник показывает активность по менеджерам: кто ведёт сделки и закрывает задачи, а у кого сделки стоят без действий. Вы видите, кому нужна помощь, до того как сделка зависла.</p></div>
+    </div>
+
+    <div class="sub">
+      <p class="eyebrow">Что получает каждый</p>
+      <h2>Один помощник, три разные выгоды</h2>
+      <div class="roles">
+        <div class="role">
+          <div class="for">Руководитель отдела продаж</div>
+          <h3>День начинается с решений, а не со сводок</h3>
+          <p>Вы открываете готовую картину по воронке и сразу видите, кому позвонить и какую сделку разобрать с менеджером.</p>
+          <p>Менеджеры тратят меньше времени на отчёты, предложения и протоколы, поэтому у вас остаётся больше времени на коучинг и сложные переговоры.</p>
+        </div>
+        <div class="role">
+          <div class="for">Коммерческий директор</div>
+          <h3>Прогноз с разрывом до плана и единый стандарт</h3>
+          <p>Вы видите прогноз по вашим вероятностям этапов и разрыв до плана в рублях, а не в процентах. Сценарии пересчитываются за секунды.</p>
+          <p>Предложения и письма во всех группах идут по одному шаблону с проверкой цен, сроков и условий оплаты.</p>
+        </div>
+        <div class="role">
+          <div class="for">Собственник</div>
+          <h3>Меньше зависимости от отдельных менеджеров</h3>
+          <p>Знания о клиентах, договорённости и шаблоны лежат в ваших файлах, а не в голове сильного менеджера. Если человек уходит, история сделок остаётся.</p>
+          <p>Раз в неделю вы получаете отчёт простыми словами: что закрыто, что под угрозой и что обещано клиентам.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="crm">
+  <div class="wrap">
+    <p class="eyebrow">Работа в вашей CRM</p>
+    <h2 id="crm">Помощник работает с той CRM, которая у вас уже есть</h2>
+    <p class="lead">Переходить на другую систему не нужно. Помощник подключается к вашей CRM и берёт ввод данных и контроль на себя. Руководитель получает актуальную воронку и видит, где стоят деньги, а менеджеры тратят меньше времени на рутину и больше времени на разговоры с клиентами. Помощников под вашу CRM можно настроить самим на нашем рабочем месте или заказать настройку у нас, об этом ниже.</p>
+    <h3 class="grp">Что видит руководитель</h3>
+    <div class="outs">
+      <article class="out">
+        <span class="num">01</span>
+        <h3>Воронка собирается сама</h3>
+        <div class="pain"><div class="k">Что мешает</div><p>Картину по воронке собирают вручную: просят менеджеров прислать статусы и сводят в таблицу, которая к утру устаревает.</p></div>
+        <div><div class="k">Что делает помощник</div><p>Каждое утро читает сделки в CRM, группирует их по этапам и суммам и показывает, что изменилось с прошлого дня.</p></div>
+        <div class="get"><div class="k">Что вы получаете</div><p>Вы открываете готовую воронку и начинаете день с решений, а не со сбора статусов.</p></div>
+        <div class="who2">Руководитель отдела, коммерческий директор, собственник</div>
+      </article>
+      <article class="out">
+        <span class="num">02</span>
+        <h3>Зависшие сделки и дни без движения</h3>
+        <div class="pain"><div class="k">Что мешает</div><p>Сделка может неделями стоять на одном этапе, и это видно только в конце периода, когда уже поздно.</p></div>
+        <div><div class="k">Что делает помощник</div><p>Считает, сколько дней сделка не меняла этап и не было контакта, выделяет зависшие и предлагает следующий шаг.</p></div>
+        <div class="get"><div class="k">Что вы получаете</div><p>Вы видите деньги, которые стоят на месте, и решаете, кому позвонить сегодня. Порог «зависла» задаёте вы.</p></div>
+        <div class="who2">Руководитель отдела, коммерческий директор, собственник</div>
+      </article>
+      <article class="out">
+        <span class="num">03</span>
+        <h3>Проверка действий менеджеров</h3>
+        <div class="pain"><div class="k">Что мешает</div><p>Вы не успеваете открыть карточки всех сделок и узнаёте о проблеме, когда клиент уже ушёл или пожаловался.</p></div>
+        <div><div class="k">Что делает помощник</div><p>Сверяет карточки с правилами вашего отдела: назначен ли следующий шаг, есть ли срок, записан ли итог последней встречи, отправлено ли обещанное. Показывает отклонения по менеджерам и тех, у кого сделки долго стоят без действий.</p></div>
+        <div class="get"><div class="k">Что вы получаете</div><p>Вы видите, где нарушен порядок работы и кто простаивает, и разбираетесь с этим до потери сделки. Правила задаёте вы.</p></div>
+        <div class="who2">Руководитель отдела, коммерческий директор</div>
+      </article>
+    </div>
+    <h3 class="grp">Что меняется у менеджеров</h3>
+    <p class="grp-note">По нашему опыту, эффективность руководителя, который работает с помощником, растёт в разы. Это поднимает планку для всей команды: менеджерам, которые хотят ей соответствовать, придётся пользоваться тем же инструментом, чтобы успевать отрабатывать в несколько раз больше, чем раньше. Рутину помощник берёт на себя, а время остаётся на разговоры с клиентами.</p>
+    <div class="outs">
+      <article class="out">
+        <span class="num">04</span>
+        <h3>Итоги встреч попадают в CRM без ручного ввода</h3>
+        <div class="pain"><div class="k">Что мешает</div><p>После встречи по видеосвязи менеджер должен вспомнить, о чём договорились, и заполнить карточку. Чаще он откладывает, и в CRM остаётся пустая карточка.</p></div>
+        <div><div class="k">Что делает помощник</div><p>Берёт запись или стенограмму встречи, составляет протокол с решениями, обещаниями и сроками и записывает его в карточку сделки. Режим выбираете вы: сразу или после подтверждения менеджера.</p></div>
+        <div class="get"><div class="k">Что вы получаете</div><p>Карточка отражает реальное состояние переговоров на следующий день. Менеджер не тратит вечер на заполнение, и у него остаётся больше времени на звонки.</p></div>
+        <div class="who2">Менеджер, руководитель отдела</div>
+      </article>
+      <article class="out">
+        <span class="num">05</span>
+        <h3>Открытые вопросы клиента всегда под рукой</h3>
+        <div class="pain"><div class="k">Что мешает</div><p>Клиент задал вопросы на встрече, менеджер обещал ответить, а через неделю они потерялись.</p></div>
+        <div><div class="k">Что делает помощник</div><p>Собирает из протоколов и переписки вопросы клиента, на которые ещё нет ответа, и держит список по каждой сделке. Перед следующей встречей выводит его менеджеру.</p></div>
+        <div class="get"><div class="k">Что вы получаете</div><p>Менеджер приходит на следующий разговор с готовыми ответами, а клиент видит, что его услышали.</p></div>
+        <div class="who2">Менеджер, руководитель отдела</div>
+      </article>
+      <article class="out conn">
+        <span class="num">ВАША CRM</span>
+        <h3>Работаем с той системой, которая у вас есть</h3>
+        <p>Мы подключаем любую CRM, у которой есть ключ доступа. Переходить на другую систему не нужно.</p>
+        <div class="chips" aria-label="Примеры CRM">
+          <span class="crmchip ours"><small>подключали у себя</small>amoCRM</span>
+          <span class="crmchip">Битрикс24</span>
+          <span class="crmchip">1С:CRM</span>
+          <span class="crmchip">Мегаплан</span>
+          <span class="crmchip">RetailCRM</span>
+          <span class="crmchip">Salesforce</span>
+          <span class="crmchip">HubSpot</span>
+        </div>
+        <p>Если CRM нет, начнём с таблицы в Excel или Google Таблицах и перейдём на CRM, когда вы будете готовы.</p>
+        <p class="dnote">Названия CRM принадлежат их владельцам, мы с ними не связаны.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="rabota" aria-labelledby="work">
+  <div class="wrap">
+    <p class="eyebrow">Как это выглядит в работе</p>
+    <h2 id="work">Пять задач отдела продаж и то, что вы видите в результате</h2>
+    <p class="lead">Рядом с каждой задачей стоит пример экрана: сначала то, что видит руководитель, затем то, что меняется у менеджеров. Данные условные, структура настоящая: такие панели помощник собирает из ваших файлов и вашей CRM.</p>
+
+    <h3 class="grp">Что видит руководитель</h3>
+
+    <div class="row">
+      <div class="txt">
+        <span class="num">01 · ВОРОНКА</span>
+        <h3>Утренний разбор воронки</h3>
+        <div class="ba">
+          <div><b>Раньше</b>Руководитель открывал CRM, просил менеджеров прислать статусы и к десяти часам собирал картину в таблицу.</div>
+          <div class="now"><b>Теперь</b>Помощник собирает воронку заранее и показывает, где деньги стоят на месте. Руководитель открывает готовую панель и решает, кому позвонить первым.</div>
+        </div>
+        <p class="who">Видит руководитель отдела продаж. Менеджеры ничего не заполняют сверх обычной работы в CRM.</p>
+      </div>
+      <div class="dash">
+        <div class="dash-h"><b>Воронка на сегодня</b><span class="tag">Пример на условных данных</span></div>
+        <div class="dash-b">
+          <div class="fun" id="funnel"></div>
+          <p class="dnote">Суммы в миллионах рублей. Длина полосы показывает сумму сделок на этапе.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row flip">
+      <div class="txt">
+        <span class="num">02 · КОНТРОЛЬ И ПРОГНОЗ</span>
+        <h3>Задачи по менеджерам и прогноз до конца квартала</h3>
+        <div class="ba">
+          <div><b>Раньше</b>Прогноз собирался раз в неделю вручную, а о просрочках руководитель узнавал от клиента.</div>
+          <div class="now"><b>Теперь</b>Помощник показывает просрочки по менеджерам и пересчитывает прогноз по вашим вероятностям этапов. Для собственника он готовит недельный отчёт простыми словами.</div>
+        </div>
+        <p class="who">Вероятности по этапам задаёте вы. Переключите сценарий справа и посмотрите, как меняется разрыв до плана.</p>
+      </div>
+      <div style="display:grid;gap:18px">
+        <div class="dash">
+          <div class="dash-h"><b>Прогноз на квартал</b><span class="tag">Пример на условных данных</span></div>
+          <div class="dash-b">
+            <div class="seg" role="group" aria-label="Сценарий прогноза">
+              <button type="button" data-s="-10" aria-pressed="false">Осторожный</button>
+              <button type="button" data-s="0" aria-pressed="true">Базовый</button>
+              <button type="button" data-s="10" aria-pressed="false">Оптимистичный</button>
+            </div>
+            <div class="big">
+              <div><div class="n" id="fc-total">—</div><div class="l">прогноз, млн ₽</div></div>
+              <div><div class="n">60,0</div><div class="l">план, млн ₽</div></div>
+              <div><div class="n" id="fc-gap">—</div><div class="l" id="fc-gapl">до плана</div></div>
+            </div>
+            <div class="fc" aria-hidden="true"><i class="a" id="fc-a"></i><i class="b" id="fc-b"></i><span class="plan" id="fc-plan"></span></div>
+            <div class="fcl"><span>Закрыто: 12,4</span><span>Воронка с учётом вероятностей</span><span>План 60</span></div>
+          </div>
+        </div>
+        <div class="dash">
+          <div class="dash-h"><b>Задачи по менеджерам</b><span class="tag">Пример на условных данных</span></div>
+          <div class="dash-b">
+            <div class="mgr" id="mgr"></div>
+            <div class="legend"><span style="--c:var(--ok)">выполнено</span><span style="--c:var(--acc)">в работе</span><span style="--c:var(--bad)">просрочено</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="grp">Что меняется у менеджеров</h3>
+
+    <div class="row">
+      <div class="txt">
+        <span class="num">03 · ПРЕДЛОЖЕНИЯ</span>
+        <h3>Коммерческое предложение по вашему шаблону</h3>
+        <div class="ba">
+          <div><b>Раньше</b>Менеджер собирал предложение вечером из старых файлов и правил цены вручную. Ошибки находил клиент.</div>
+          <div class="now"><b>Теперь</b>Менеджер называет клиента и задачу, помощник готовит документ по вашему шаблону и сразу проверяет его: цены, сроки, условия оплаты. Менеджер читает замечания, исправляет и отправляет.</div>
+        </div>
+        <p class="who">Предложение уходит клиенту только после проверки менеджером. Помощник ничего не отправляет сам.</p>
+      </div>
+      <div class="dash">
+        <div class="dash-h"><b>Черновик предложения</b><span class="tag">Пример на условных данных</span></div>
+        <div class="dash-b">
+          <div class="prompt"><i>&gt;</i><span id="kp-ptext">Подготовь предложение для дистрибьютора стройматериалов на складскую технику по нашему шаблону.</span></div>
+          <div class="vbar"><button type="button" class="btn small" id="kp-play">▶ Показать, как это собирается</button><span class="dnote" id="kp-status" aria-live="polite">Схематичный показ на условных данных, не запись экрана. Настоящий ролик заменит его.</span></div>
+          <div class="doc">
+            <h4>Предложение на поставку складской техники</h4>
+            <div class="meta">Клиент: дистрибьютор стройматериалов · подготовлено по шаблону компании</div>
+            <table class="tbl">
+              <thead><tr><th>Позиция</th><th class="r">Кол-во</th><th class="r">Цена, ₽</th><th class="r">Сумма, ₽</th></tr></thead>
+              <tbody id="kp-rows"></tbody>
+            </table>
+          </div>
+          <ul class="checks" id="kp-checks" aria-label="Результат проверки">
+            <li class="ok"><span class="m">✓</span><span>Суммы по строкам и итог сходятся.</span></li>
+            <li class="ok"><span class="m">✓</span><span>Разделы совпадают с шаблоном компании.</span></li>
+            <li class="q2"><span class="m">?</span><span>Цена на штабелёр на 6% ниже, чем в предложении этому клиенту в марте. Проверьте скидку.</span></li>
+            <li class="q2"><span class="m">?</span><span>Не указаны условия оплаты. В шаблоне это обязательный пункт.</span></li>
+          </ul>
+          <span class="stamp" id="kp-stamp">Две точки для проверки менеджером. Отправка остаётся за ним.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row flip">
+      <div class="txt">
+        <span class="num">04 · ВСТРЕЧА</span>
+        <h3>Подготовка к встрече</h3>
+        <div class="ba">
+          <div><b>Раньше</b>Менеджер за десять минут до звонка листал переписку и искал, что обещали в прошлый раз.</div>
+          <div class="now"><b>Теперь</b>Помощник собирает историю общения, напоминает незакрытые договорённости и предлагает вопросы, которые стоит задать.</div>
+        </div>
+        <p class="who">Менеджер открывает карточку встречи за несколько минут до начала и идёт на разговор с контекстом.</p>
+      </div>
+      <div class="dash">
+        <div class="dash-h"><b>Встреча сегодня, 15:00</b><span>девелопер, 1,9 млн ₽</span><span class="tag">Пример на условных данных</span></div>
+        <div class="dash-b">
+          <ul class="tl">
+            <li><time>14 октября</time>Первый звонок. Клиент назвал срок запуска объекта: конец первого квартала.</li>
+            <li><time>2 ноября</time>Отправлено предложение, версия 1.</li>
+            <li><time>21 ноября</time>Встреча с техническим специалистом. Нужны данные по совместимости с их системой.</li>
+            <li><time>3 декабря</time>Клиент попросил пересчитать с учётом второй очереди.</li>
+          </ul>
+          <div class="cols">
+            <div><h5>Не закрыто</h5><ul><li>Данные по совместимости, обещали до 28 ноября.</li><li>Пересчёт на вторую очередь.</li></ul></div>
+            <div><h5>Что спросить</h5><ul><li>Кто подписывает договор и в какие сроки?</li><li>Что изменилось в бюджете второй очереди?</li><li>Нужна ли встреча с финансовым директором?</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <span class="num">05 · ПОСЛЕ ВСТРЕЧИ</span>
+        <h3>Протокол и задачи с исполнителями</h3>
+        <div class="ba">
+          <div><b>Раньше</b>Договорённости оставались в голове менеджера. Через неделю клиент спрашивал, где обещанное, а руководитель об этом не знал.</div>
+          <div class="now"><b>Теперь</b>Помощник превращает запись или заметки в протокол и список задач с исполнителем и сроком. Все обещания клиенту попадают в список и видны руководителю.</div>
+        </div>
+        <p class="who">Попробуйте отметить задачи справа: счётчик показывает, сколько обещаний осталось закрыть.</p>
+      </div>
+      <div class="dash">
+        <div class="dash-h"><b>Протокол встречи</b><span>девелопер</span><span class="tag">Пример на условных данных</span></div>
+        <div class="dash-b">
+          <p class="say"><b>Клиент:</b> «Нам нужен пересчёт на вторую очередь, и до конца недели хотелось бы увидеть сроки».</p>
+          <p class="say"><b>Менеджер:</b> «Пришлю пересчёт в четверг и данные по совместимости в тот же день».</p>
+          <div id="tasks"></div>
+          <div class="prog" id="prog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="own-agents" aria-labelledby="oa">
+  <div class="wrap integ">
+    <div>
+      <p class="eyebrow">Свои помощники</p>
+      <h2 id="oa">Ваша команда сама создаёт помощников под свои задачи и меняет их, когда задачи меняются</h2>
+      <p class="lead">Рабочее место с Claude Code — это не набор готовых отчётов, а инструмент, на котором ваши сотрудники создают помощников под собственные задачи. Вы описываете задачу словами, задаёте правила и шаблоны, и помощник начинает работать так, как принято у вас.</p>
+    </div>
+    <div>
+      <ul class="ilist">
+        <li><b>Новая задача: новый помощник</b>Появилась новая задача, например готовить тендерные предложения или разбирать причины потерянных сделок, и ваш специалист создаёт для неё помощника, не дожидаясь подрядчика.</li>
+        <li><b>Правила под вас</b>Этапы воронки, пороги зависших сделок, шаблоны предложений и тон писем вы задаёте сами и меняете в любой момент.</li>
+        <li><b>Настройки остаются у вас</b>Помощники и их правила лежат в ваших файлах на вашем сервере, и вы можете забрать их целиком.</li>
+        <li><b>Если нужно быстрее</b>Наш специалист настроит первых помощников под ключ, а новых ваша команда будет создавать сама.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ways" aria-labelledby="wy">
+  <div class="wrap">
+    <p class="eyebrow">Как получить результат</p>
+    <h2 id="wy">Два способа: рабочее место для вашей команды или помощники, настроенные нами под ключ</h2>
+    <p class="lead">Рабочее место с Claude Code — это инструмент. Он установлен и готов, и на нём можно автоматизировать всё, что показано выше. Если у вашей команды нет времени или специалистов, чтобы настраивать помощников самим, мы настроим их под вашу воронку, вашу CRM и правила вашего отдела.</p>
+    <div class="ways">
+      <article class="way">
+        <span class="num">СПОСОБ 1</span>
+        <h3>Рабочее место на Claude Code</h3>
+        <p class="wl">Инструмент у вас в руках: он установлен, у каждого сотрудника свой доступ, а помощников под свою воронку вы настраиваете сами и создаёте новых, когда появляются новые задачи.</p>
+        <div class="k">Подойдёт, если</div>
+        <p>у вас есть сотрудник, который готов разобраться и настроить помощников: руководитель продаж, аналитик или специалист по ИТ.</p>
+        <div class="k">Что вы получаете</div>
+        <p>Рабочее место на вашем сервере, доступ к Claude и нашу поддержку.</p>
+        <div class="k">Стоимость</div>
+        <p class="wp">30 000 ₽ за сотрудника при подключении и 20 000 ₽ в месяц за сотрудника.</p>
+        <div class="res2">Результат появляется, когда помощники настроены. Скорость зависит от того, сколько времени ваш специалист может на это выделить.</div>
+        <a class="btn" href="#form" data-need="0">Оставить заявку</a>
+      </article>
+      <article class="way acc">
+        <span class="num">СПОСОБ 2</span>
+        <h3>Помощники под ключ</h3>
+        <p class="wl">К рабочему месту добавляется наш специалист: он настраивает помощников под вашу воронку, и вы сразу получаете готовые материалы.</p>
+        <div class="k">Подойдёт, если</div>
+        <p>у вас нет времени или технических специалистов, и вы хотите получить результат без собственной настройки.</p>
+        <div class="k">Что делает наш специалист</div>
+        <p>Разбирает вашу воронку и правила отдела, настраивает помощников под вашу CRM, шаблоны и пороги, например после скольких дней сделка считается зависшей. Проверяет работу на ваших сделках и показывает команде, как пользоваться.</p>
+        <div class="k">Стоимость</div>
+        <p class="wp">Рабочее место по цене первого способа плюс отдельная услуга настройки.</p>
+        <p>Стоимость настройки: 30 000 ₽ за сотрудника, один раз.</p>
+        <div class="res2">Вы получаете утренний разбор воронки, проверку действий менеджеров, итоги встреч в CRM и другие материалы, которые показаны на этой странице.</div>
+        <a class="btn" href="#form" data-need="1">Оставить заявку</a>
+      </article>
+    </div>
+    <p class="dnote" style="margin-top:14px">Начать можно с первого способа и позже заказать настройку. Рабочее место при этом остаётся тем же.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="own">
+  <div class="wrap">
+    <p class="eyebrow">Кто мы</p>
+    <h2 id="own">Мы сами ведём продажи с такими помощниками</h2>
+    <p class="lead">Incase Corp делает программные решения для организаций с 2009 года. Помощников мы сначала построили для собственной работы и показываем на своей воронке. Клиентских кейсов на этой странице нет, поэтому мы не придумываем их и показываем работу на условных данных.</p>
+    <div class="own">
+      <div><b>Воронка</b>Помощник собирает утренний разбор: что горит, что зависло, что мы обещали и не сделали.</div>
+      <div><b>Встречи</b>Записи разговоров превращаются в протокол и задачи с исполнителем и сроком.</div>
+      <div><b>Контроль задач</b>Незакрытые пункты видны руководителю, а не копятся в чьей-то голове.</div>
+      <div><b>Предложения</b>Перед отправкой каждое коммерческое предложение проходит независимую проверку расчётов.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="price" aria-labelledby="pr">
+  <div class="wrap price">
+    <div>
+      <p class="eyebrow">Цена</p>
+      <h2 id="pr">Подключение 30 000 ₽ за сотрудника один раз, затем 20 000 ₽ в месяц</h2>
+      <p class="lead">В ежемесячную сумму входят доступ к Claude, рабочее место и поддержка. Для команды из пяти человек это 150 000 ₽ при подключении и 100 000 ₽ в месяц.</p>
+      <p>Это цена рабочего места. Настройка помощников под вашу воронку заказывается отдельно, как описано выше.</p>
+      <p>Справа калькулятор. Подставьте свои цифры: он сравнит стоимость рабочих мест со временем менеджеров, которое помощник может вернуть. Доля работы, которую берёт помощник, зависит от ваших задач, поэтому мы не подставляем её за вас. Начните с осторожной оценки и проверьте её на показе.</p>
+    </div>
+    <div class="pbox">
+      <div class="calc">
+        <label for="c-n">Менеджеров в команде<input id="c-n" type="number" min="1" max="200" value="5" inputmode="numeric"></label>
+        <label for="c-h">Часов в неделю на отчёты, письма и предложения у одного менеджера<input id="c-h" type="number" min="0" max="40" value="8" inputmode="numeric"></label>
+        <label for="c-s">Какую долю из них, по вашей оценке, возьмёт помощник, %<input id="c-s" type="number" min="0" max="100" value="25" inputmode="numeric"></label>
+        <label for="c-r">Стоимость часа менеджера для компании, ₽<input id="c-r" type="number" min="0" max="20000" value="1500" inputmode="numeric"></label>
+      </div>
+      <div class="res" aria-live="polite">
+        <div><span>Подключение, один раз</span><span id="r-once">—</span></div>
+        <div><span>Рабочие места, в месяц</span><span id="r-month">—</span></div>
+        <div><span>Часов возвращается в месяц</span><span id="r-hours">—</span></div>
+        <div><span>Их стоимость, в месяц</span><span id="r-value">—</span></div>
+        <div class="tot"><span id="r-labelv">Разница в месяц</span><span id="r-diff">—</span></div>
+      </div>
+      <p class="dnote">Расчёт ориентировочный. Он считает только вернувшееся время и не учитывает качество документов и скорость ответа клиенту.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="how">
+  <div class="wrap">
+    <p class="eyebrow">Как это устроено</p>
+    <h2 id="how">Рабочее место с Claude Code на вашем сервере</h2>
+    <p class="lead">Рабочее место состоит из среды VS Code с Claude Code на вашем сервере. Программировать сотруднику не нужно: он ставит задачу словами, как коллеге.</p>
+    <div class="how">
+      <div><b>Мы устанавливаем</b>Среду и учётные записи сотрудников. Настраиваем копии и следим, чтобы всё работало.</div>
+      <div><b>Ваши файлы остаются у вас</b>Документы лежат на вашем сервере, в папке сотрудника, у каждого свой доступ. Вы можете забрать все документы целиком.</div>
+      <div><b>Что видит модель</b>Запросы обрабатывает сервис Claude. Какие данные передавать помощнику, решаете вы, и мы помогаем зафиксировать правила в настройках.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt faq" aria-labelledby="fq">
+  <div class="wrap">
+    <h2 id="fq">Вопросы и ответы</h2>
+    <details open><summary>Кто настраивает помощников под нашу воронку: мы или вы?</summary><p>Вы выбираете. На рабочем месте помощников можно настроить самим, если у вас есть сотрудник, готовый этим заняться. Если нет, наш специалист настроит помощников под вашу CRM, шаблоны и правила отдела за отдельную плату. Рабочее место при этом остаётся тем же, и начать можно с первого способа.</p></details>
+    <details><summary>Можем ли мы сами создавать помощников под свои задачи?</summary><p>Да. Рабочее место для этого и предназначено: сотрудник описывает задачу словами, задаёт правила и шаблоны, и помощник начинает работать. Так можно создать помощника под любую новую задачу, например, для тендерных предложений или анализа потерянных сделок, и менять его, когда задачи меняются. Настройки остаются в ваших файлах на вашем сервере.</p></details>
+    <details><summary>Какие CRM подключаются и нужно ли менять нашу?</summary><p>Менять не нужно. CRM остаётся местом, где менеджеры ведут сделки. Помощник читает из неё воронку и готовит материалы. Мы подключаем любую CRM, у которой есть ключ доступа: например, amoCRM, Битрикс24, 1С:CRM, Мегаплан, RetailCRM, Salesforce или HubSpot. Записывать протокол и задачи в карточку помощник может сам или только после подтверждения менеджера, режим выбираете вы. Если CRM нет, начинаем с таблицы.</p></details>
+    <details><summary>Безопасно ли давать помощнику базу клиентов?</summary><p>Ваши файлы лежат на вашем сервере, и у каждого сотрудника свой доступ. Запросы обрабатывает сервис Claude, поэтому вы решаете, какие данные из CRM помощник получает. Для начала можно передавать данные о компаниях без телефонов и фамилий контактов. Правила мы фиксируем в настройках рабочего места вместе с вашим специалистом по информационной безопасности.</p></details>
+    <details><summary>Менеджеры не станут этим пользоваться. Что тогда?</summary><p>Помощник встроен в работу, которую менеджер делает и так: предложение, письмо, протокол. Новых форм и отчётов для него нет, а результат руководитель видит в готовых документах и панелях. Когда руководитель сам работает с помощником, планка для команды растёт, и менеджерам проще освоить инструмент, чем отставать.</p></details>
+    <details><summary>Помощник может написать клиенту что-то неверное?</summary><p>Он готовит черновик, а отправляет менеджер после проверки. К предложениям помощник добавляет собственную проверку расчётов и условий, но решение и ответственность остаются у человека.</p></details>
+    <details><summary>Помощник отправляет письма и предложения клиентам сам?</summary><p>Нет. Он готовит черновик, а менеджер проверяет и отправляет. Ответственность за документ остаётся у человека.</p></details>
+    <details><summary>Менеджерам нужно уметь программировать?</summary><p>Не нужно. Сотрудник пишет задачу обычными словами. Мы показываем команде, как ставить задачи, в первый же день.</p></details>
+    <details><summary>Что такое Claude Code?</summary><p>Это инструмент компании Anthropic, внутри которого работают ИИ-помощники. Вам не нужно разбираться в нём: мы разворачиваем для вас рабочее место.</p></details>
+    <details><summary>Что, если мы решим остановиться?</summary><p>Подписка продлевается по кварталам. Если вы решите остановиться, вы получаете архив своей папки со всеми документами.</p></details>
+  </div>
+</section>
+
+<section class="band" id="form" aria-labelledby="fm">
+  <div class="wrap">
+    <p class="eyebrow">Заявка</p>
+    <h2 id="fm">Расскажем, как будет выглядеть работа вашего отдела продаж</h2>
+    <p class="lead">Оставьте контакт, и мы расскажем, как помощник встроится в работу ваших менеджеров и руководителя, какие задачи он возьмёт на себя и что вы будете видеть в результате.</p>
+    <form class="lead-form" id="lf" data-lead data-landing="kontrol-prodazh" novalidate>
+      <label for="f-name">Имя<input type="text" id="f-name" name="name" autocomplete="name" maxlength="120"></label>
+      <label for="f-contact">Как с вами связаться, Телеграм или почта<input type="text" id="f-contact" name="contact" autocomplete="email" required maxlength="120"></label>
+      <label for="f-co">Чем занимается компания, а в большой компании, для какого подразделения<input type="text" id="f-co" name="company" maxlength="600"></label>
+      <label for="f-size">Сколько человек в отделе продаж
+        <select id="f-size" name="team"><option>до 5</option><option>от 6 до 20</option><option>больше 20</option></select>
+      </label>
+      <label for="f-crm">Какая у вас CRM
+        <select id="f-crm" name="crm"><option>Битрикс24</option><option>amoCRM</option><option>1С:CRM</option><option>Мегаплан</option><option>RetailCRM</option><option>Другая</option><option>Нет CRM, работаем в таблицах</option></select>
+      </label>
+      <label for="f-need">Что вам нужно
+        <select id="f-need" name="need"><option>Рабочее место, помощников настроим сами</option><option>Рабочее место и настройка помощников под ключ</option><option>Пока не знаю, расскажите про оба способа</option></select>
+      </label>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-web">Сайт<input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="chk" for="f-ok"><input type="checkbox" id="f-ok" name="consent" required><span>Даю согласие на обработку персональных данных по <a href="../privacy.html">политике</a>.</span></label>
+      <div class="f-fields"><button class="btn" type="submit">Оставить заявку</button></div>
+      <div class="ok-msg" data-ok hidden style="display:block" role="status"><b>Заявка отправлена.</b> Ответим в течение рабочего дня на указанный контакт.</div>
+      <div class="ok-msg" data-fail hidden style="display:block;border-color:var(--bad);background:var(--bad-bg)" role="status"><b>Заявку не удалось отправить.</b> Напишите нам в Телеграм: <a data-tg href="https://t.me/newagentmaster_bot">открыть чат</a>.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p><a href="../">Мастерская ИИ-агентов</a> · <a href="../privacy.html">Политика обработки персональных данных</a></p>
+  <p>Все примеры на этой странице составлены на условных данных. Названия компаний вымышлены, совпадения случайны.</p>
+  <p>Claude и Claude Code — товарные знаки Anthropic. VS Code — товарный знак Microsoft. Мы не связаны с Anthropic и Microsoft.</p>
+  <p>Названия amoCRM, Битрикс24, 1С:CRM, Мегаплан, RetailCRM, Salesforce и HubSpot принадлежат их владельцам. Мы с ними не связаны.</p>
+</footer>
+
+<script>
+(function(){
+  var fmt=function(n,d){return n.toLocaleString('ru-RU',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});};
+
+  // сделки на первом экране
+  var deals=[
+    {c:'bad',t:'Производитель упаковки',sum:'4,2 млн',chip:'Горит',s:'Согласование · нет контакта 11 дней',
+      why:'Клиент не отвечает с 28 ноября. Мы обещали прислать обновлённый график поставок до 3 декабря, он не отправлен.',
+      next:'Отправить график сегодня и позвонить тому, кто согласует договор.'},
+    {c:'bad',t:'Логистический оператор',sum:'6,5 млн',chip:'Горит',s:'Договор · у юристов клиента 14 дней',
+      why:'Следующий шаг в карточке не назначен, а срок подписания клиент называл до конца года.',
+      next:'Назначить звонок юристу клиента и согласовать правки в договоре.'},
+    {c:'warn',t:'Сеть автосервисов',sum:'2,8 млн',chip:'Зависла',s:'Предложение отправлено 9 дней назад, ответа нет',
+      why:'После отправки предложения не было ни звонка, ни письма. На похожих сделках ответ приходит в течение недели.',
+      next:'Позвонить и спросить, что мешает принять решение. Подготовить вариант с поэтапной поставкой.'},
+    {c:'warn',t:'Дистрибьютор стройматериалов',sum:'3,1 млн',chip:'Зависла',s:'Квалификация · 16 дней без изменений',
+      why:'Менеджер ждёт данные от клиента, но напоминания не отправлялось.',
+      next:'Отправить напоминание и предложить короткий звонок на этой неделе.'}
+  ];
+  var hd=document.getElementById('hero-deals');
+  hd.innerHTML=deals.map(function(d,i){
+    return '<details class="deal '+d.c+'"'+(i===0?' open':'')+'><summary><span class="t">'+d.t+' <span class="chip '+d.c+'">'+d.chip+'</span></span><span class="sum">'+d.sum+'</span><span class="s">'+d.s+'</span></summary><div class="more"><p><b>Почему:</b> '+d.why+'</p><p><b>Следующий шаг:</b> '+d.next+'</p></div></details>';
+  }).join('');
+
+  // воронка
+  var stages=[
+    {n:'Новые',k:14,m:31,p:.10},
+    {n:'Квалификация',k:11,m:26,p:.25},
+    {n:'Предложение',k:9,m:22,p:.40},
+    {n:'Согласование',k:6,m:17,p:.65},
+    {n:'Договор',k:3,m:9,p:.90}
+  ];
+  var maxm=Math.max.apply(null,stages.map(function(s){return s.m;}));
+  document.getElementById('funnel').innerHTML=stages.map(function(s){
+    return '<div class="fr"><span>'+s.n+'</span><span class="bar"><i style="width:'+Math.round(s.m/maxm*100)+'%"></i></span><span class="v">'+s.k+' · '+fmt(s.m,1)+'</span></div>';
+  }).join('');
+
+  // КП
+  var rows=[['Электроштабелёр',2,1280000],['Гидравлическая тележка',6,92000],['Обучение операторов',1,64000],['Доставка и пусконаладка',1,185000]];
+  var tot=0;
+  var html=rows.map(function(r){var s=r[1]*r[2];tot+=s;return '<tr><td>'+r[0]+'</td><td class="r">'+r[1]+'</td><td class="r">'+fmt(r[2])+'</td><td class="r">'+fmt(s)+'</td></tr>';}).join('');
+  html+='<tr><td><b>Итого</b></td><td></td><td></td><td class="r"><b>'+fmt(tot)+'</b></td></tr>';
+  document.getElementById('kp-rows').innerHTML=html;
+
+  // схематичный показ сборки предложения (в готовом виде страница уже открыта, показ запускается кнопкой)
+  var kpBtn=document.getElementById('kp-play'), kpSt=document.getElementById('kp-status'), kpPt=document.getElementById('kp-ptext');
+  var kpFull=kpPt.textContent, kpNote=kpSt.textContent;
+  kpBtn.addEventListener('click',function(){
+    var trs=document.querySelectorAll('#kp-rows tr'), lis=document.querySelectorAll('#kp-checks li'), stamp=document.getElementById('kp-stamp');
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){kpSt.textContent='Показ без анимации: итог уже на экране.';return;}
+    kpBtn.disabled=true;
+    trs.forEach(function(r){r.style.display='none';});
+    lis.forEach(function(l){l.style.display='none';});
+    stamp.style.display='none';
+    kpPt.textContent='';kpSt.textContent='Менеджер ставит задачу словами.';
+    var i=0, t=setInterval(function(){
+      kpPt.textContent=kpFull.slice(0,++i);
+      if(i>=kpFull.length){clearInterval(t);step1();}
+    },22);
+    function step1(){
+      kpSt.textContent='Помощник берёт шаблон компании и собирает позиции.';
+      var k=0;(function next(){
+        if(k<trs.length){trs[k++].style.display='';setTimeout(next,520);}
+        else{setTimeout(step2,500);}
+      })();
+    }
+    function step2(){
+      kpSt.textContent='Помощник проверяет документ.';
+      var k=0;(function next(){
+        if(k<lis.length){lis[k++].style.display='';setTimeout(next,700);}
+        else{stamp.style.display='';kpSt.textContent='Готово. Дальше менеджер проверяет и отправляет.';kpBtn.disabled=false;kpBtn.textContent='▶ Показать ещё раз';}
+      })();
+    }
+  });
+
+  // задачи после встречи
+  var tasks=[
+    {t:'Прислать пересчёт на вторую очередь',w:'Менеджер',d:'четверг, 11 декабря',done:false},
+    {t:'Отправить данные по совместимости',w:'Менеджер, технический специалист',d:'четверг, 11 декабря',done:false},
+    {t:'Согласовать встречу с финансовым директором клиента',w:'Руководитель отдела продаж',d:'пятница, 12 декабря',done:false},
+    {t:'Обновить карточку сделки в CRM',w:'Менеджер',d:'сегодня',done:true}
+  ];
+  var tw=document.getElementById('tasks'), pg=document.getElementById('prog');
+  function drawTasks(){
+    tw.innerHTML=tasks.map(function(t,i){
+      return '<div class="task'+(t.done?' done':'')+'"><input type="checkbox" id="t'+i+'" data-i="'+i+'"'+(t.done?' checked':'')+'><label for="t'+i+'">'+t.t+'<small>'+t.w+' · срок: '+t.d+'</small></label><span class="chip '+(t.done?'ok':'neu')+'">'+(t.done?'Готово':'В работе')+'</span></div>';
+    }).join('');
+    var left=tasks.filter(function(t){return !t.done;}).length;
+    pg.textContent=left===0?'Все обещания клиенту выполнены.':'Осталось выполнить: '+left+' из '+tasks.length+'.';
+  }
+  tw.addEventListener('change',function(e){var i=e.target.getAttribute('data-i');if(i!==null){tasks[+i].done=e.target.checked;drawTasks();}});
+  drawTasks();
+
+  // менеджеры
+  var mg=[['Менеджер А',14,5,0],['Менеджер Б',9,7,3],['Менеджер В',11,4,1],['Менеджер Г',6,8,5]];
+  var mx=Math.max.apply(null,mg.map(function(m){return m[1]+m[2]+m[3];}));
+  document.getElementById('mgr').innerHTML=mg.map(function(m){
+    var s=m[1]+m[2]+m[3];
+    return '<div class="mr"><span>'+m[0]+'</span><span class="st" style="width:'+Math.round(s/mx*100)+'%"><i class="d" style="width:'+(m[1]/s*100)+'%"></i><i class="w" style="width:'+(m[2]/s*100)+'%"></i><i class="o" style="width:'+(m[3]/s*100)+'%"></i></span><span class="v">'+(m[3]>0?'<span class="chip bad">'+m[3]+' проср.</span>':'<span class="chip ok">без просрочек</span>')+'</span></div>';
+  }).join('');
+
+  // прогноз
+  var closed=12.4, plan=60.0, scale=70;
+  var btns=document.querySelectorAll('.seg button');
+  function forecast(shift){
+    var w=stages.reduce(function(a,s){var p=Math.min(1,Math.max(0,s.p+shift/100));return a+s.m*p;},0);
+    var total=closed+w, gap=plan-total;
+    document.getElementById('fc-total').textContent=fmt(total,1);
+    var g=document.getElementById('fc-gap'), gl=document.getElementById('fc-gapl');
+    if(gap>0){g.textContent=fmt(gap,1);g.className='n gap-bad';gl.textContent='не хватает до плана, млн ₽';}
+    else{g.textContent=fmt(-gap,1);g.className='n gap-ok';gl.textContent='сверх плана, млн ₽';}
+    document.getElementById('fc-a').style.width=(closed/scale*100)+'%';
+    var b=document.getElementById('fc-b');b.style.left=(closed/scale*100)+'%';b.style.width=(w/scale*100)+'%';
+    document.getElementById('fc-plan').style.left=(plan/scale*100)+'%';
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');forecast(+b.getAttribute('data-s'));
+  });});
+  forecast(0);
+
+  // калькулятор
+  function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>=0?v:0;}
+  function calc(){
+    var n=num('c-n'),h=num('c-h'),s=Math.min(100,num('c-s')),r=num('c-r');
+    var month=n*20000, once=n*30000, hours=n*h*4.3*s/100, val=hours*r, diff=val-month;
+    document.getElementById('r-once').textContent=fmt(once)+' ₽';
+    document.getElementById('r-month').textContent=fmt(month)+' ₽';
+    document.getElementById('r-hours').textContent=fmt(Math.round(hours))+' ч';
+    document.getElementById('r-value').textContent=fmt(Math.round(val))+' ₽';
+    document.getElementById('r-labelv').textContent=diff>=0?'Возвращённое время дороже мест на':'Места дороже возвращённого времени на';
+    document.getElementById('r-diff').textContent=fmt(Math.round(Math.abs(diff)))+' ₽';
+  }
+  ['c-n','c-h','c-s','c-r'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  calc();
+
+  // форма
+  document.querySelectorAll('[data-need]').forEach(function(a){a.addEventListener('click',function(){
+    var sel=document.getElementById('f-need');if(sel){sel.selectedIndex=+a.getAttribute('data-need');}
+  });});
+})();
+</script>
+
+<script src="../lead.js" defer></script>
+</body>
+</html>
