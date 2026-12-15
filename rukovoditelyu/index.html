@@ -47,6 +47,24 @@
   </div>
 </header>
 
+<section class="band" id="video-brifing">
+  <div class="wrap">
+    <p class="eyebrow">Как это выглядит</p>
+    <h2>Утренний брифинг, который проверяет отчёты по фактам</h2>
+    <p class="lead" style="max-width:760px">Руководитель задаёт один вопрос. Помощник сверяет отчёт руководителя проекта с почтой, протоколами и поручениями и показывает, где срок под угрозой. Компания в ролике вымышленная.</p>
+    <video class="vid" data-auto muted loop playsinline controls preload="none" poster="../assets/video/brifing.jpg" width="1920" height="1080" style="width:100%;height:auto;margin-top:24px;border-radius:6px;background:#0b1230">
+      <source src="../assets/video/brifing.webm" type="video/webm">
+      <source src="../assets/video/brifing.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+<script>
+(()=>{const v=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting){el.preload='auto';el.play().catch(()=>{})}else el.pause()}),{threshold:.5});
+v.forEach(el=>io.observe(el))})();
+</script>
+
+
 <section class="band alt" id="dashbord">
   <div class="wrap two">
     <div><h2>Что вы контролируете</h2></div>
