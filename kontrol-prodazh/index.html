@@ -396,6 +396,23 @@ footer p{max-width:none;margin:0 0 6px}
   </div>
 </section>
 
+<section class="band" id="video-voronka">
+  <div class="wrap">
+    <p class="eyebrow">Как это выглядит</p>
+    <h2>«Что горит в воронке?» — один вопрос вместо планёрки</h2>
+    <p class="lead" style="max-width:760px">Помощник сверяет сделки в CRM с почтой, протоколами и поручениями. Он показывает, где сорвано обещание клиенту, какие сделки стоят без движения и где отчёт не сходится с CRM. У каждого вывода — ссылка на письмо или документ. Компания в ролике вымышленная.</p>
+    <video class="vid" data-auto muted loop playsinline controls preload="none" poster="../assets/video/voronka.jpg" width="1920" height="1080" style="width:100%;height:auto;margin-top:24px;border-radius:6px;background:#0b1230">
+      <source src="../assets/video/voronka.webm" type="video/webm">
+      <source src="../assets/video/voronka.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{if(window.__vidAuto)return;window.__vidAuto=1;const v=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting){el.preload='auto';el.play().catch(()=>{})}else el.pause()}),{threshold:.5});
+v.forEach(el=>io.observe(el))});
+</script>
+
 <section class="band" aria-labelledby="crm">
   <div class="wrap">
     <p class="eyebrow">Работа в вашей CRM</p>
