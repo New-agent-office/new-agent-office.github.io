@@ -71,7 +71,7 @@
   </div>
 </section>
 <script>
-document.addEventListener('DOMContentLoaded',()=>{const v=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver' in window))return;
+document.addEventListener('DOMContentLoaded',()=>{if(window.__vidAuto)return;window.__vidAuto=1;const v=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver' in window))return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting){el.preload='auto';el.play().catch(()=>{})}else el.pause()}),{threshold:.5});
 v.forEach(el=>io.observe(el))});
 </script>
