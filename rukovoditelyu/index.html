@@ -59,9 +59,9 @@
   </div>
 </section>
 <script>
-(()=>{const v=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver' in window))return;
+document.addEventListener('DOMContentLoaded',()=>{const v=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver' in window))return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting){el.preload='auto';el.play().catch(()=>{})}else el.pause()}),{threshold:.5});
-v.forEach(el=>io.observe(el))})();
+v.forEach(el=>io.observe(el))});
 </script>
 
 
@@ -77,6 +77,18 @@ v.forEach(el=>io.observe(el))})();
       <p class="fine">Дашборд собирается из данных ваших систем: трекера задач и CRM. В нашей компании так устроен дашборд воронки и часов.</p>
       <div class="cta"><a class="btn" href="#zayavka">Показать дашборд на примере</a></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="video-porucheniya">
+  <div class="wrap">
+    <p class="eyebrow">Полгода совещаний под рукой</p>
+    <h2>Поручения и решения — с историей и источником</h2>
+    <p class="lead" style="max-width:760px">Кому что поручали, сколько раз переносили срок, почему полгода назад выбрали именно этот вариант. Помощник поднимает протоколы и показывает ответ со ссылкой на документ. Компания в ролике вымышленная.</p>
+    <video class="vid" data-auto muted loop playsinline controls preload="none" poster="../assets/video/porucheniya.jpg" width="1920" height="1080" style="width:100%;height:auto;margin-top:24px;border-radius:6px;background:#0b1230">
+      <source src="../assets/video/porucheniya.webm" type="video/webm">
+      <source src="../assets/video/porucheniya.mp4" type="video/mp4">
+    </video>
   </div>
 </section>
 
