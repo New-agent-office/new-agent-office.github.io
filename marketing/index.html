@@ -60,6 +60,24 @@
   </div>
 </section>
 
+<section class="band" id="video-scenariy">
+  <div class="wrap">
+    <p class="eyebrow">Как это выглядит</p>
+    <h2>Сценарий ролика по брифу — с раскадровкой и сверкой</h2>
+    <p class="lead" style="max-width:760px">Помощник читает бриф, характеристики продукта и протоколы испытаний и пишет сценарий: идею одной строкой, сцены с таймкодами, текст в кадре и закадр. Каждую цифру он берёт из файла фактов, сверяет сценарий с брифом по пунктам и выносит спорное на решение. Компания в ролике вымышленная.</p>
+    <video class="vid" data-auto muted loop playsinline controls preload="none" poster="../assets/video/scenariy.jpg" width="1920" height="1080" style="width:100%;height:auto;margin-top:24px;border-radius:6px;background:#0b1230">
+      <source src="../assets/video/scenariy.webm" type="video/webm">
+      <source src="../assets/video/scenariy.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{if(window.__vidAuto)return;window.__vidAuto=1;const v=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting){el.preload='auto';el.play().catch(()=>{})}else el.pause()}),{threshold:.5});
+v.forEach(el=>io.observe(el))});
+</script>
+
+
 <section class="band alt" id="opory">
   <div class="wrap">
     <h2>У каждого сотрудника свой ИИ-помощник, который делает работу, а руководитель видит результат</h2>
