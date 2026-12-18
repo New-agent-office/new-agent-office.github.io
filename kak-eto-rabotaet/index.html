@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="yandex-verification" content="5e721f31354804de">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code или ИИ-чат: чем отличается рабочее место с ИИ-агентами</title>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Чем рабочее место с ИИ-агентами на Claude Code отличается от обычного ИИ-чата: правила, память и навыки команды лежат файлами в вашей папке на вашем сервере.">
+<link rel="canonical" href="https://new-agent-office.github.io/kak-eto-rabotaet/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Claude Code или ИИ-чат: чем отличается рабочее место с ИИ-агентами">
+<meta property="og:description" content="Чем рабочее место с ИИ-агентами на Claude Code отличается от обычного ИИ-чата: правила, память и навыки команды лежат файлами в вашей папке на вашем сервере.">
+<meta property="og:url" content="https://new-agent-office.github.io/kak-eto-rabotaet/">
+<meta property="og:site_name" content="Мастерская ИИ-агентов">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://new-agent-office.github.io/#org", "name": "Мастерская ИИ-агентов", "url": "https://new-agent-office.github.io/"}, {"@type": "Service", "name": "Claude Code или ИИ-чат: чем отличается рабочее место с ИИ-агентами", "serviceType": "Рабочее место с ИИ-агентами на Claude Code для команды", "description": "Чем рабочее место с ИИ-агентами на Claude Code отличается от обычного ИИ-чата: правила, память и навыки команды лежат файлами в вашей папке на вашем сервере.", "provider": {"@id": "https://new-agent-office.github.io/#org"}, "url": "https://new-agent-office.github.io/kak-eto-rabotaet/", "areaServed": "RU"}]}</script>
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114901850', 'ym');
+
+    ym(114901850, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114901850" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</head>
+<body>
+
+<nav class="top" aria-label="Основное меню"><div class="wrap"><a class="brand" href="../"><i aria-hidden="true"></i>Мастерская ИИ-агентов</a><div class="links"><details class="drop"><summary>Для вашей работы</summary><div class="drop-list"><a href="../prodazhi/">Продажи</a><a href="../marketing/">Маркетинг</a><a href="../proekty-i-analitika/">Проекты и аналитика</a><a href="../razrabotka/">Разработка</a><a href="../proizvodstvo/">Производство</a><a href="../yuristy/">Юристы</a></div></details><a href="../kak-eto-rabotaet/" aria-current="page">Как это работает</a><a href="../rukovoditelyu/">Руководителю</a><a href="../it-bezopasnost/">ИТ и безопасность</a><a href="../cena/">Цена</a><a class="btn" href="#zayavka">Показать на моей задаче</a></div><details class="mob"><summary><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Меню</summary><div class="mob-list"><small>Для вашей работы</small><a class="sub" href="../prodazhi/">Продажи</a><a class="sub" href="../marketing/">Маркетинг</a><a class="sub" href="../proekty-i-analitika/">Проекты и аналитика</a><a class="sub" href="../razrabotka/">Разработка</a><a class="sub" href="../proizvodstvo/">Производство</a><a class="sub" href="../yuristy/">Юристы</a><a href="../kak-eto-rabotaet/" aria-current="page">Как это работает</a><a href="../rukovoditelyu/">Руководителю</a><a href="../it-bezopasnost/">ИТ и безопасность</a><a href="../cena/">Цена</a><a class="btn" href="#zayavka">Показать на моей задаче</a></div></details></div></nav>
+<style>
+#sravnenie .spec th{width:24%}
+#sravnenie .spec td.our{color:var(--ink)}
+#sravnenie .spec tr.head td{color:var(--ink);font-weight:600}
+@media(max-width:600px){#sravnenie .spec th,#sravnenie .spec td{font-size:14px;padding-right:10px}}
+</style>
+<header class="band">
+  <div class="wrap">
+    <p class="eyebrow">Claude Code или ИИ-чат: в чём разница</p>
+    <div class="hero-top">
+      <div><h1>Помощник работает в вашей папке, а не в чужом аккаунте</h1></div>
+      <div>
+        <p class="lead">Каждый сотрудник получает рабочее место с ИИ-помощниками на Claude Code. Помощники знают правила, шаблоны и решения вашей команды, потому что всё это лежит файлами в папке на вашем сервере. Сотрудник ставит задачу словами, помощник сам читает нужные документы, делает работу и сохраняет результат рядом с ними.</p>
+        <div class="cta"><a class="btn" href="#zayavka">Показать на моей задаче</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="pochemu">
+  <div class="wrap">
+    <h2>Почему ИИ-чат не становится инструментом команды</h2>
+    <p class="lead" style="max-width:760px">Сотрудники уже пользуются ИИ-чатами, но каждый сам по себе, и результат зависит от того, кто как умеет спрашивать.</p>
+    <ul class="ticks">
+      <li>Каждый разговор начинается с пустого листа: формат документа, правила компании и суть задачи приходится объяснять заново.</li>
+      <li>Память чата хранится в учётной записи сервиса. Её не видно целиком, её нельзя проверить, поправить или передать коллеге.</li>
+      <li>Документы компании чат не видит, пока их не загрузят вручную, по одному.</li>
+      <li>Удачные приёмы остаются у того, кто их нашёл. Общего стандарта у команды нет.</li>
+      <li>Руководитель не видит, что сделано с помощью ИИ и сколько времени это сэкономило.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="kontekst">
+  <div class="wrap">
+    <h2>Главное отличие: контекст живёт в вашей папке</h2>
+    <p class="lead" style="max-width:760px">В обычном чате контекст хранится на стороне сервиса: память учётной записи, загруженные файлы, подключения. В рабочем месте контекст — это папка на вашем сервере, и помощник работает прямо в ней: открывает ваши документы, правит файлы, запускает проверки.</p>
+    <div class="kit">
+      <div><b>Правила</b><span>Файл с инструкциями: кто вы, как оформлять документы, что запрещено. Помощник читает его в начале каждой задачи.</span></div>
+      <div><b>Память</b><span>Решения, договорённости и поручения. Помощник ведёт записи сам и находит нужное по смыслу.</span></div>
+      <div><b>Навыки</b><span>Готовые сценарии работы: проверка договора, ревью кода, сценарий ролика, протокол встречи.</span></div>
+      <div><b>Агенты</b><span>Помощники с отдельной ролью, которым основной помощник передаёт часть работы.</span></div>
+    </div>
+    <div class="stories" style="margin-top:32px">
+      <div><b>Всё видно</b><p>Правила и память открываются и правятся как обычный документ. Их можно вести с историей версий.</p></div>
+      <div><b>Всё ваше</b><p>Папку можно забрать целиком, и накопленное знание уходит вместе с ней.</p></div>
+      <div><b>Один стандарт на команду</b><p>Навык, настроенный для одного сотрудника, получает вся команда.</p></div>
+      <div><b>Знания остаются в компании</b><p>Когда сотрудник уходит, его папка и навыки остаются у вас.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="sravnenie">
+  <div class="wrap">
+    <h2>Обычный ИИ-чат и рабочее место</h2>
+    <table class="spec">
+      <tr class="head"><th></th><td>Обычный ИИ-чат</td><td>Рабочее место с ИИ-агентами</td></tr>
+      <tr><th>Где живёт контекст</th><td>В учётной записи сервиса</td><td class="our">В папке на вашем сервере</td></tr>
+      <tr><th>Правила и память</th><td>Закрыты, видны частично</td><td class="our">Файлы: читаются и правятся, можно вести историю версий</td></tr>
+      <tr><th>Документы компании</th><td>Загружаются вручную, по одному</td><td class="our">Помощник сам открывает нужные файлы в папке</td></tr>
+      <tr><th>Результат</th><td>Текст в окне чата</td><td class="our">Файл в папке: документ, таблица, протокол, тесты</td></tr>
+      <tr><th>Действия</th><td>Отвечает</td><td class="our">Правит файлы, запускает проверки, работает с CRM, трекером и репозиторием</td></tr>
+      <tr><th>Приёмы работы</th><td>У каждого свои</td><td class="our">Общий набор навыков, обновляется для всех</td></tr>
+      <tr><th>Руководитель</th><td>Не видит результата</td><td class="our">Видит на дашборде, что сделано, сколько времени ушло и что ждёт решения</td></tr>
+      <tr><th>Сотрудник уходит</th><td>Знания уходят вместе с его учётной записью</td><td class="our">Папка и навыки остаются в компании</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="pomoshchniki">
+  <div class="wrap">
+    <h2>Что делают помощники</h2>
+    <p class="lead" style="max-width:760px">Набор помощников готов к работе с первого дня, а под задачи вашей команды мы его настраиваем. На каждой странице есть ролик с примером.</p>
+    <div class="stories">
+      <div><b><a href="../rukovoditelyu/">Руководителю</a></b><p>Утренний брифинг: что горит, что обещали, что ждёт решения. Помощник следит за поручениями.</p></div>
+      <div><b><a href="../prodazhi/">Продажи</a></b><p>Коммерческое предложение и письмо, протокол встречи, что горит в воронке.</p></div>
+      <div><b><a href="../marketing/">Маркетинг</a></b><p>Сценарий ролика по брифу с раскадровкой; каждая цифра сверяется с фактами о продукте.</p></div>
+      <div><b><a href="../proekty-i-analitika/">Проекты и аналитика</a></b><p>Техническое задание, обоснование, отчёт. Большое поручение помощник раздаёт команде агентов.</p></div>
+      <div><b><a href="../proizvodstvo/">Производство и внутренние службы</a></b><p>Сроки в трекере, что просрочено и почему, сводки, сверка документов.</p></div>
+      <div><b><a href="../yuristy/">Юристы</a></b><p>Проверка договора и допсоглашения по договорной политике, черновик протокола разногласий. Решение принимает юрист.</p></div>
+      <div><b><a href="../razrabotka/">Разработка</a></b><p>Ревью запроса на слияние по правилам команды, тесты на граничные случаи, документация.</p></div>
+    </div>
+    <p class="fine">Ролики сняты по реальной работе помощника на примере вымышленной компании. Проверка допсоглашения заняла 52 секунды: помощник нашёл 7 отклонений от политики и посчитал каждое в рублях. Ревью кода заняло меньше двух минут: помощник нашёл 4 ошибки и дописал 12 тестов.</p>
+  </div>
+</section>
+
+<section class="band alt" id="dannye">
+  <div class="wrap">
+    <h2>Данные и доступ</h2>
+    <p class="lead" style="max-width:760px">Файлы остаются на сервере вашей компании или на сервере, который мы арендуем для вас. У каждого сотрудника отдельная папка.</p>
+    <ul class="ticks">
+      <li>В сервис Claude уходят запрос сотрудника и те части документов, которые помощник прочитал, чтобы ответить. Остальные файлы остаются на сервере.</li>
+      <li>У каждого сотрудника своя учётная запись. Учётные записи заводим по вашему списку и отключаем по вашему запросу. Прав администратора у сотрудников нет.</li>
+      <li>Копии папок делаются каждый день. Вы можете забрать папки целиком в любой момент.</li>
+      <li>На старте рекомендуем не загружать персональные данные и сведения, составляющие коммерческую тайну.</li>
+    </ul>
+    <p style="margin-top:18px">Подробности для ИТ и службы безопасности — на странице <a href="../it-bezopasnost/">«ИТ и безопасность»</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="podklyuchenie">
+  <div class="wrap">
+    <h2>Как подключаем</h2>
+    <p class="lead" style="max-width:760px">Подключение занимает несколько дней. Если сервер наш, вашему ИТ-отделу ничего администрировать не нужно.</p>
+    <ol class="steps">
+      <li><h3>Встреча</h3><p>За 30 минут показываем помощника на вашей задаче. Встреча бесплатная.</p></li>
+      <li><h3>Установка</h3><p>На вашем сервере или арендованном нами для вас разворачиваем среду с Claude Code, заводим учётные записи, раскладываем по папкам набор помощников и настраиваем копии.</p></li>
+      <li><h3>Работа</h3><p>Сотрудник открывает свою папку и ставит задачу словами, как коллеге. Мы обновляем набор помощников и отвечаем на вопросы.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="chat">
+  <div class="wrap">
+    <h2>Чат остаётся — для разговоров</h2>
+    <p class="lead" style="max-width:760px">Рабочее место не заменяет обычный ИИ-чат, а забирает у него рабочие задачи. В чате удобно подумать вслух, обсудить идею или быстро спросить что-то с телефона. Рабочее место нужно для задач, где важны ваши документы, правила и повторяемый результат.</p>
+    <p style="max-width:760px">Практическое правило: обсуждаем в чате, делаем в рабочем месте. Решение, принятое в разговоре, записываем в память папки — тогда помощник будет знать его и завтра, и через полгода.</p>
+    <div class="cta"><a class="btn" href="#zayavka">Показать на моей задаче</a></div>
+  </div>
+</section>
+
+<section class="band" id="cena">
+  <div class="wrap two">
+    <div><h2>Цена</h2></div>
+    <div>
+      <p>Подключение рабочего места стоит 30 000 ₽ за сотрудника, один раз. Дальше 20 000 ₽ в месяц за каждого сотрудника: в эту сумму входит доступ к Claude, рабочее место, обновления набора и поддержка.</p>
+      <p>Для команды из пяти человек это 150 000 ₽ при подключении и 100 000 ₽ в месяц.</p>
+      <p>Это цена рабочего места. Настройка помощников под ключ заказывается отдельно.</p>
+      <p class="more">Подробные условия и калькулятор окупаемости на странице <a href="../cena/">«Цена и условия»</a>. <a href="../cena/#voprosy">Вопросы и ответы</a>.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="band alt" id="zayavka">
+  <div class="wrap formgrid">
+    <div>
+      <h2>Покажем на вашей задаче</h2>
+      <p>Мы встречаемся на полчаса, вы называете задачу, а мы показываем, как помощник её выполняет.</p>
+      <p class="cta-note">30 минут, бесплатно</p>
+    </div>
+    <form data-lead data-landing="kak-eto-rabotaet" novalidate>
+      <div class="f-fields">
+        <div><label for="f-name">Имя</label><input type="text" id="f-name" name="name" autocomplete="name" maxlength="120"></div>
+        <fieldset>
+          <legend>Ваша роль</legend>
+          <div class="opts">
+            <label><input type="radio" name="role" value="Руководитель" checked> Руководитель</label>
+            <label><input type="radio" name="role" value="ИТ или безопасность"> ИТ или безопасность</label>
+            <label><input type="radio" name="role" value="Специалист"> Специалист</label>
+          </div>
+        </fieldset>
+        <div><label for="f-contact">Как с вами связаться</label><input type="text" id="f-contact" name="contact" autocomplete="email" required maxlength="120" placeholder="Телеграм или почта"></div>
+        <div><label for="f-company">Чем занимается компания, а если вы в большой компании, для какого подразделения</label><textarea id="f-company" name="company" maxlength="600"></textarea></div>
+        <fieldset>
+          <legend>Сколько человек в команде</legend>
+          <div class="opts">
+            <label><input type="radio" name="team" value="до 5"> до 5</label>
+            <label><input type="radio" name="team" value="от 6 до 20"> от 6 до 20</label>
+            <label><input type="radio" name="team" value="больше 20"> больше 20</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Что хотите ускорить</legend>
+          <div class="opts">
+            <label><input type="checkbox" name="area" value="Продажи"> Продажи</label>
+            <label><input type="checkbox" name="area" value="Маркетинг"> Маркетинг</label>
+            <label><input type="checkbox" name="area" value="Проекты и аналитика"> Проекты и аналитика</label>
+            <label><input type="checkbox" name="area" value="Разработка"> Разработка</label>
+            <label><input type="checkbox" name="area" value="Другое"> Другое</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Есть ли у вас сервер</legend>
+          <div class="opts">
+            <label><input type="radio" name="server" value="да"> да</label>
+            <label><input type="radio" name="server" value="нет"> нет</label>
+            <label><input type="radio" name="server" value="не знаю"> не знаю</label>
+          </div>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label for="f-web">Сайт</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="consent" required><span>Даю согласие на обработку персональных данных по <a href="../privacy.html">политике</a></span></label>
+        <div><button class="btn" type="submit">Показать на моей задаче</button></div>
+        <p class="f-tm">Claude и Claude Code — товарные знаки Anthropic. Мы не связаны с Anthropic.</p>
+      </div>
+      <div class="msg" data-ok hidden><strong>Заявка отправлена.</strong><p>Ответим в течение рабочего дня на указанный контакт.</p></div>
+      <div class="msg bad" data-fail hidden><strong>Заявку не удалось отправить.</strong><p>Напишите нам в Телеграм: <a data-tg href="https://t.me/newagentmaster_bot">открыть чат</a>.</p></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="kak-ustroeno">
+  <div class="wrap two">
+    <div><h2>Как это устроено</h2></div>
+    <div>
+      <p>Рабочее место состоит из среды VS Code с Claude Code на вашем сервере. VS Code — бесплатный редактор, в котором сотрудник открывает папку со своими документами. Claude Code — инструмент Anthropic, внутри которого работают ИИ-помощники. Программировать сотруднику не нужно: он ставит задачу словами, как коллеге.</p>
+      <p>Мы устанавливаем среду, заводим учётные записи, кладём в папки готовый набор помощников, настраиваем копии и следим, чтобы всё работало.</p>
+    </div>
+  </div>
+</section>
+
+
+<footer class="band"><div class="wrap"><div><p><strong>Мастерская ИИ-агентов</strong></p><p><a href="../privacy.html">Политика обработки персональных данных</a></p></div><div><p>Claude и Claude Code — товарные знаки Anthropic. Мы не связаны с Anthropic.</p><p>VS Code — товарный знак Microsoft. Мы не связаны с Microsoft.</p></div><nav class="fnav" aria-label="Страницы сайта"><a href="../prodazhi/">Продажи</a><a href="../marketing/">Маркетинг</a><a href="../proekty-i-analitika/">Проекты и аналитика</a><a href="../razrabotka/">Разработка</a><a href="../proizvodstvo/">Производство</a><a href="../yuristy/">Юристы</a><a href="../kak-eto-rabotaet/">Как это работает</a><a href="../rukovoditelyu/">Руководителю</a><a href="../it-bezopasnost/">ИТ и безопасность</a><a href="../cena/">Цена</a><a href="../cena/#voprosy">Вопросы и ответы</a></nav></div></footer>
+<script src="../lead.js" defer></script>
+</body>
+</html>
