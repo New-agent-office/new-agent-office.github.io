@@ -62,6 +62,24 @@
   </div>
 </section>
 
+<section class="band" id="video-review">
+  <div class="wrap">
+    <p class="eyebrow">Как это выглядит</p>
+    <h2>Ревью запроса на слияние по правилам команды</h2>
+    <p class="lead" style="max-width:760px">Помощник читает правила команды, требование и журнал решений, находит ошибки со ссылкой на файл и строку, вспоминает похожий инцидент из истории проекта и дописывает тесты на граничные случаи. Код автора не трогает — решение о слиянии за командой. Компания в ролике вымышленная.</p>
+    <video class="vid" data-auto muted loop playsinline controls preload="none" poster="../assets/video/review.jpg" width="1920" height="1080" style="width:100%;height:auto;margin-top:24px;border-radius:6px;background:#0b1230">
+      <source src="../assets/video/review.webm" type="video/webm">
+      <source src="../assets/video/review.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{if(window.__vidAuto)return;window.__vidAuto=1;const v=document.querySelectorAll('video[data-auto]');if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting){el.preload='auto';el.play().catch(()=>{})}else el.pause()}),{threshold:.5});
+v.forEach(el=>io.observe(el))});
+</script>
+
+
 <section class="band alt" id="opory">
   <div class="wrap">
     <h2>У каждого сотрудника свой ИИ-помощник, который делает работу, а руководитель видит результат</h2>
